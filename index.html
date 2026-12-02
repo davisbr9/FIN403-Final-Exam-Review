@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIN 403 Final Exam Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1b2333; --ink2:#4a5468; --muted:#7b8496;
+  --line:#e4e2db; --line2:#eeece6;
+  --navy:#1f3a68; --navy2:#2d5299; --navy-soft:#e9eef7;
+  --green:#1f7a4d; --green-soft:#e6f4ec; --red:#b4382f; --red-soft:#fbeceb;
+  --amber:#9a6a00; --amber-soft:#fdf4de; --teal:#16707a; --teal-soft:#e3f2f3;
+  --radius:10px; --shadow:0 1px 2px rgba(20,30,50,.05),0 4px 14px rgba(20,30,50,.05);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2)}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);line-height:1.25;margin:0}
+p{margin:.55em 0}
+ul,ol{margin:.4em 0 .8em;padding-left:1.35em}
+li{margin:.22em 0}
+strong{font-weight:600}
+
+/* header + nav */
+.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-inner{max-width:1240px;margin:0 auto;padding:14px 28px 0;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.brand .sub{color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{appearance:none;border:0;background:none;font:inherit;font-weight:500;color:var(--ink2);padding:10px 16px 12px;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;font-size:14.5px}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
+.tab .count{font-size:11.5px;background:var(--line2);color:var(--ink2);border-radius:20px;padding:1px 7px;margin-left:6px;font-weight:600}
+
+.wrap{max-width:1240px;margin:0 auto;padding:26px 28px 80px}
+.view{display:none}.view.active{display:block}
+
+/* layout with sidebar */
+.split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:118px;max-height:calc(100vh - 136px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.side .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:8px 10px 6px}
+.side button{display:flex;width:100%;text-align:left;gap:10px;align-items:flex-start;border:0;background:none;font:inherit;font-size:14px;color:var(--ink2);padding:8px 10px;border-radius:7px;cursor:pointer;line-height:1.35}
+.side button:hover{background:var(--bg)}
+.side button.active{background:var(--navy-soft);color:var(--navy);font-weight:600}
+.side .num{font-family:var(--serif);font-weight:700;color:var(--muted);min-width:16px}
+.side button.active .num{color:var(--navy)}
+.side .toc{border-top:1px solid var(--line2);margin-top:8px;padding-top:6px}
+.side .toc a{display:block;font-size:12.8px;color:var(--muted);text-decoration:none;padding:4px 10px 4px 36px;line-height:1.35}
+.side .toc a:hover{color:var(--navy)}
+
+/* topic page */
+.topic{display:none}.topic.active{display:block}
+.topic-head{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow);margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--navy2);font-weight:600;margin-bottom:6px}
+.topic-head h2{font-size:30px;font-weight:700;letter-spacing:-.015em}
+.topic-head .lede{color:var(--ink2);font-size:16px;margin-top:8px;max-width:820px}
+.sources{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:3px 10px;color:var(--ink2)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 28px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h3{font-size:20px;font-weight:700;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.card h3 .tag{font-family:var(--sans);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.card h4{font-size:16.5px;font-weight:600;margin:16px 0 4px}
+.card > :last-child{margin-bottom:0}
+
+.outcomes{list-style:none;padding:0;margin:4px 0 0}
+.outcomes li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line2);color:var(--ink2);font-size:14.6px}
+.outcomes li:last-child{border-bottom:0}
+.outcomes li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--navy2);margin-top:8px}
+
+.slide{border-left:3px solid var(--navy);background:linear-gradient(90deg,var(--navy-soft),#fff 70%);padding:12px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.slide .src{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);font-weight:600;margin-bottom:2px}
+.callout{border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14.8px}
+.callout .h{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.exam{background:var(--amber-soft);border:1px solid #f0dca6}.exam .h{color:var(--amber)}
+.trap{background:var(--red-soft);border:1px solid #f1cfcb}.trap .h{color:var(--red)}
+.key{background:var(--teal-soft);border:1px solid #c6e3e5}.key .h{color:var(--teal)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fcfcfa}
+.mini .t{font-weight:700;font-family:var(--serif);font-size:16px;margin-bottom:4px}
+.mini p,.mini ul{font-size:14.3px;color:var(--ink2)}
+
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
+table.t th{background:var(--bg);text-align:left;font-weight:600;color:var(--ink2);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+table.t th,table.t td{border-bottom:1px solid var(--line2);padding:7px 10px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr.tot td{font-weight:700;border-top:1.5px solid var(--line)}
+.tbl-scroll{overflow-x:auto}
+.pos{color:var(--green);font-weight:600}.neg{color:var(--red);font-weight:600}
+
+/* formulas */
+.f{font-family:var(--serif);font-size:17px;background:#fafaf7;border:1px solid var(--line2);border-radius:8px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.f.inline{display:inline-block;padding:2px 8px;margin:0 2px;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid var(--ink);padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.f sub,.f sup{font-size:.68em}
+.f .lbl{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:14px;white-space:normal}
+
+/* reveal Q&A */
+details.qa{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff}
+details.qa summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";font-family:var(--serif);font-weight:700;color:var(--navy2);min-width:14px}
+details.qa[open] summary{border-bottom:1px solid var(--line2)}
+details.qa .a{padding:10px 14px 12px 38px;color:var(--ink2);font-size:14.6px}
+
+/* charts */
+.chart{margin:10px 0 4px}
+.chart svg{width:100%;height:auto;display:block}
+.chart[data-chart="sml"] svg,.chart[data-chart="ps2sml"] svg{max-width:520px}
+.chart[data-chart="betaCapm"] svg,.chart[data-chart="betaCarhart"] svg{max-width:420px}
+.chart .cap{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* practice + quiz */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--panel);font:inherit;font-size:13.5px;padding:6px 13px;border-radius:20px;cursor:pointer;color:var(--ink2)}
+.pill:hover{border-color:#cfd5e2}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
+.prob .meta{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:var(--line2);color:var(--ink2)}
+.badge.calc{background:var(--navy-soft);color:var(--navy)}
+.badge.concept{background:var(--teal-soft);color:var(--teal)}
+.badge.src{background:transparent;border:1px solid var(--line);color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+.prob .q{font-size:15.5px}
+.opts{display:flex;flex-direction:column;gap:7px;margin:12px 0 4px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font:inherit;font-size:14.8px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:#bfc8da;background:#fbfcfe}
+.opt .L{font-weight:700;color:var(--muted);min-width:18px}
+.opt.sel{border-color:var(--navy2);background:var(--navy-soft)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.numrow label{font-size:14px;color:var(--ink2);min-width:0}
+.numrow input{font:inherit;font-size:15px;width:130px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-variant-numeric:tabular-nums}
+.numrow input:focus,.opt:focus-visible,.btn:focus-visible{outline:2px solid var(--navy2);outline-offset:1px}
+.numrow input.right{border-color:var(--green);background:var(--green-soft)}
+.numrow input.wrong{border-color:var(--red);background:var(--red-soft)}
+.numrow .unit{color:var(--muted);font-size:13.5px}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:8px 15px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy-soft)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fb{font-size:14px;margin-top:8px;font-weight:600}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.sol{display:none;margin-top:12px;border-top:1px solid var(--line2);padding-top:12px;font-size:14.6px;color:var(--ink2)}
+.sol.show{display:block}
+.sol .h{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--green);margin-bottom:4px}
+
+.quiz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.quiz-head h2{font-size:26px}
+.quiz-head p{color:var(--ink2);margin:4px 0 0}
+.score{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;text-align:center;min-width:150px;box-shadow:var(--shadow)}
+.score .big{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--navy)}
+.score .small{font-size:12px;color:var(--muted)}
+.qnum{font-family:var(--serif);font-weight:700;color:var(--navy2);margin-right:6px}
+.ctx{background:#fafaf7;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:6px 0 16px}
+.ctx .h{font-weight:600;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.note{font-size:13px;color:var(--muted)}
+
+.fs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fs{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow)}
+.fs .letter{font-family:var(--serif);font-weight:700;color:#fff;background:var(--navy);border-radius:6px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
+.fs h3{font-size:18px;display:flex;align-items:center;margin-bottom:6px}
+.fs p,.fs li{font-size:14.2px;color:var(--ink2)}
+.fs.wide{grid-column:1/-1}
+.search{font:inherit;font-size:14.5px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;width:320px;max-width:100%;background:#fff}
+
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none}
+  .side .toc{display:none}
+  .grid2,.grid3,.fs-grid{grid-template-columns:1fr}
+  .wrap{padding:18px 14px 60px}
+  .top-inner{padding:12px 14px 0}
+  .card,.topic-head{padding:18px 18px}
+}
+@media print{
+  .top,.side,.toolbar,.btnrow{display:none}
+  .split{display:block}
+  .topic{display:block!important;page-break-after:always}
+  .sol{display:block}
+  details.qa{open:true}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>FIN 403 Final Exam Study Guide</h1>
+      <span class="sub">Investments · Prof. Feifei Wang · Miami University · Fall 2026</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="review">Review</button>
+      <button class="tab" data-view="practice">Practice <span class="count" id="pcount"></span></button>
+      <button class="tab" data-view="quizzes">Quizzes <span class="count" id="qcount"></span></button>
+      <button class="tab" data-view="formulas">Formula Sheet</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ===================== REVIEW ===================== -->
+<section class="view active" id="view-review">
+<div class="split">
+  <aside class="side" id="review-side">
+    <div class="label">Topic list (Final)</div>
+    <button data-topic="t1" class="active"><span class="num">1</span>Active vs. Passive Investment</button>
+    <button data-topic="t2"><span class="num">2</span>David Swensen Video</button>
+    <button data-topic="t3"><span class="num">3</span>Asset Pricing Models</button>
+    <button data-topic="t4"><span class="num">4</span>Buffett's Alpha</button>
+    <button data-topic="t5"><span class="num">5</span>Case: Smart Beta ETFs</button>
+    <button data-topic="t6"><span class="num">6</span>Performance Evaluation</button>
+    <button data-topic="t7"><span class="num">★</span>How It All Connects</button>
+    <div class="toc" id="review-toc"></div>
+  </aside>
+
+  <div>
+<!-- ============ T1 ============ -->
+<article class="topic active" id="t1">
+  <div class="topic-head">
+    <div class="kicker">Topic 1</div>
+    <h2>Active vs. Passive Investment</h2>
+    <p class="lede">The whole debate comes down to one question from the slides: can information add value? How efficient a market is decides whether paying for active management makes sense.</p>
+    <div class="sources"><span class="chip">ActivePassive slides (15)</span><span class="chip">Active/Passive quiz</span></div>
+  </div>
+
+  <div class="card"><h3>Learning outcomes <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>Contrast market value and intrinsic value</li>
+      <li>Contrast weak-form, semi-strong-form, and strong-form market efficiency</li>
+      <li>Explain what each form of efficiency implies for fundamental analysis, technical analysis, and the choice between active and passive management</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t1-def"><h3>Active vs. passive: the definitions</h3>
+    <div class="grid2">
+      <div class="mini"><div class="t">Active management</div><p>Picks investments with the goal of <strong>outperforming a benchmark index</strong>. Weights differ from the benchmark because the manager's views differ from consensus.</p></div>
+      <div class="mini"><div class="t">Passive management</div><p>Tries to <strong>replicate an index's performance</strong> while keeping trading and costs as low as possible.</p></div>
+    </div>
+    <div class="slide"><div class="src">Slides 4 to 5: the evidence</div>
+      Most active funds fail to beat their benchmarks over long horizons (Morningstar success-rate table), and money has followed that evidence. Per the 2021 ICI Fact Book, index mutual funds and index ETFs went from about <strong>19%</strong> of fund assets in 2010 (10% index MFs + 9% index ETFs, $9.9T total) to about <strong>40%</strong> in 2020 (19% + 21%, $24.9T total). Active funds fell from 81% to 60%.
+    </div>
+    <div class="chart" data-chart="indexShare"></div>
+    <div class="slide"><div class="src">Slide 6: Buffett as the counterexample</div>
+      The slides show the distribution of information ratios for all stocks with 40+ years of history. Berkshire sits far in the right tail at <strong>0.64</strong>. That's the setup for Topic 4: is that skill, luck, or something you could replicate?
+    </div>
+  </div>
+
+  <div class="card" id="t1-eff"><h3>Market efficiency</h3>
+    <p>An <strong>efficient market</strong> is one where asset prices reflect new information <strong>quickly and rationally</strong>. Managers care because the degree of efficiency determines how many profitable trading opportunities exist.</p>
+    <div class="grid2">
+      <div class="mini"><div class="t">Efficient market → passive</div><p>Passive is preferred because it costs less. You can't reliably beat prices that already reflect information, so the fees of active management are pure drag.</p></div>
+      <div class="mini"><div class="t">Inefficient market → active can win</div><p>Opportunities may exist for active strategies to earn superior <em>risk-adjusted</em> returns <strong>net of all expenses</strong>.</p></div>
+    </div>
+    <div class="callout exam"><div class="h">Exam angle</div>"Active management is most likely to outperform in a <strong>highly inefficient</strong> market." If prices already reflect all public <em>and</em> private info, that's strong-form efficiency, where nobody can win.</div>
+  </div>
+
+  <div class="card" id="t1-mv"><h3>Market value vs. intrinsic value</h3>
+    <div class="grid2">
+      <div class="mini"><div class="t">Market value</div><p>The price at which an asset can currently be bought or sold.</p></div>
+      <div class="mini"><div class="t">Intrinsic (fundamental) value</div><p>The value investors would place on it if they fully understood the asset's investment characteristics.</p></div>
+    </div>
+    <ul>
+      <li>If you believe a market is highly efficient, you accept market prices as accurately reflecting intrinsic values.</li>
+      <li><strong>Gaps between market price and intrinsic value are the basis for profitable active investing.</strong></li>
+    </ul>
+    <h4>Slide questions (11 and 12)</h4>
+    <details class="qa"><summary>A market where market values are, on average, equal or nearly equal to intrinsic values is attractive for: (1) active, (2) passive, or (3) both?</summary><div class="a"><strong>Passive investment.</strong> If prices already equal intrinsic value, there's nothing for an active manager to exploit, so you'd rather pay low index fees.</div></details>
+    <details class="qa"><summary>Cash flows are accurately estimated and the market is efficient, but your intrinsic value estimate exceeds market value by a moderate amount. Most likely you have: (1) overestimated risk, (2) underestimated risk, or (3) found an inefficiency?</summary><div class="a"><strong>Underestimated the asset's risk.</strong> If the cash flows are right, the only other input to value is the discount rate. Too low a discount rate (too little risk) inflates your value estimate. In an efficient market, assume your model is wrong before you assume the market is.</div></details>
+    <div class="callout trap"><div class="h">Common trap</div>On the quiz version (intrinsic $80, price $60, efficient market), the answer is that the <strong>market price already reflects all information and your estimate is likely wrong</strong>. "Risk is overestimated" is the wrong direction: overestimating risk would make your value <em>lower</em>, not higher.</div>
+  </div>
+
+  <div class="card" id="t1-forms"><h3>The three forms of market efficiency</h3>
+    <p>Each form is defined by <strong>what information is already in the price</strong>. They nest: strong includes semi-strong includes weak.</p>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Form</th><th>Prices reflect</th><th>What can't earn abnormal returns</th><th>How it's tested</th></tr>
+      <tr><td><strong>Weak</strong></td><td>All past market data (prices, volume)</td><td>Technical analysis</td><td>Do past returns predict future returns?</td></tr>
+      <tr><td><strong>Semi-strong</strong></td><td>Past market data + <strong>all publicly available info</strong> (earnings, financial statements, announcements)</td><td>Technical + fundamental analysis on public info</td><td>Event studies: do prices react <em>immediately</em> to earnings announcements?</td></tr>
+      <tr><td><strong>Strong</strong></td><td>All public <strong>and private (insider)</strong> information</td><td>Everything, including insider trading</td><td>Do insiders or managers with private info earn abnormal returns?</td></tr>
+    </table></div>
+    <h4>Slide 14 question</h4>
+    <details class="qa"><summary>A company's earnings come in much higher than expected. Can you profit by trading on this information?</summary><div class="a">Not if the market is <strong>semi-strong efficient</strong>. Once the earnings are public, the price adjusts almost immediately, so by the time you trade, the news is already priced in. You could only profit if you had it before it was public (private info), which only works if the market is <strong>not strong-form efficient</strong>.</div></details>
+    <div class="callout key"><div class="h">Evidence for and against</div>
+      <ul style="margin:0">
+        <li><strong>Against semi-strong:</strong> low P/E (value) stocks earning positive abnormal returns. A simple public screen shouldn't beat the market in a semi-strong market. The same logic applies to every CAPM anomaly in Topic 3.</li>
+        <li><strong>Consistent with semi-strong:</strong> prices adjust quickly to earnings announcements; mutual fund managers don't consistently outperform after fees.</li>
+        <li><strong>Against weak-form:</strong> a technical strategy (moving averages, past patterns) that <em>consistently</em> works means past prices contain useful predictive information.</li>
+        <li><strong>Against strong-form:</strong> a hedge fund profiting from private merger information.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" id="t1-ta"><h3>Technical vs. fundamental analysis <span class="tag">slide 15</span></h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th></th><th>Technical analysis</th><th>Fundamental analysis</th></tr>
+      <tr><td><strong>Focus</strong></td><td>Price and volume trends</td><td>Financial statements and company fundamentals</td></tr>
+      <tr><td><strong>Horizon</strong></td><td>Short-term (days, weeks, months)</td><td>Long-term (years, decades)</td></tr>
+      <tr><td><strong>Tools</strong></td><td>Charts, indicators, moving averages</td><td>Earnings reports, valuation models</td></tr>
+      <tr><td><strong>Assumes the market is</strong></td><td><strong>Not weak-form efficient</strong></td><td><strong>Not semi-strong efficient</strong></td></tr>
+    </table></div>
+    <div class="callout exam"><div class="h">Exam angle</div>
+      <ul style="margin:0">
+        <li>Weak-form efficient → technical analysis is useless, but fundamental analysis might still work.</li>
+        <li>Semi-strong efficient → both technical and fundamental analysis are useless.</li>
+        <li>Strong-form efficient → <strong>both are ineffective</strong>, and so is insider info. Go passive.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ============ T2 ============ -->
+<article class="topic" id="t2">
+  <div class="topic-head">
+    <div class="kicker">Topic 2</div>
+    <h2>David Swensen Video</h2>
+    <p class="lede">Yale's longtime CIO, guest lecturing in Robert Shiller's Financial Markets course (ECON 252, Spring 2011). His argument: asset allocation drives almost everything, and market timing and security selection are games most investors lose.</p>
+    <div class="sources"><span class="chip">Yale ECON 252 Lecture 6 (YouTube)</span><span class="chip">Swensen video quiz</span></div>
+  </div>
+
+  <div class="card"><h3>Learning outcomes <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>Understand the three major determinants of investment return (asset allocation, market timing, security selection) and why asset allocation is the predominant component</li>
+      <li>Assess the level of market efficiency among asset classes: bonds, large-cap stocks, foreign stocks, hedge funds, real estate, leveraged buyouts, venture capital</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t2-barrons"><h3>The setup: Barron's "Crash Course" (Nov 2008)</h3>
+    <p>Swensen opens with a Barron's article written right after the financial crisis. It blamed the "Swensen approach" (the Yale Model) for colleges cutting budgets, freezing hiring, and scaling back building projects. Its criticisms:</p>
+    <ul>
+      <li><strong>Overemphasis on alternative investments.</strong> Endowments should own more stocks and bonds, fewer alternatives.</li>
+      <li><strong>Alternatives didn't deliver diversification</strong> when it was needed (lack of diversification).</li>
+      <li><strong>Lack of liquidity</strong> in alternatives.</li>
+    </ul>
+    <div class="callout trap"><div class="h">Quiz trap</div>Andrew Golden (who trained under Swensen at Yale, then ran Princeton's endowment with a similarly strong record) was mentioned in Shiller's intro. Leaving Yale to manage Princeton was <strong>not</strong> one of Barron's criticisms.</div>
+  </div>
+
+  <div class="card" id="t2-1980s"><h3>What endowments looked like in the mid-1980s</h3>
+    <p>Swensen's survey of peer schools: roughly <strong>50% U.S. stocks, 40% U.S. bonds and cash, 10% alternatives</strong>. So about 90% sat in U.S. marketable securities. He saw two problems: it wasn't diversified (half in one asset class), and it was under-exposed to equities given endowments' very long horizons.</p>
+    <div class="callout exam"><div class="h">Exam angle</div>True/false: "In the 1980s, endowment funds mainly invested in U.S. stocks and bonds." <strong>True.</strong></div>
+  </div>
+
+  <div class="card" id="t2-three"><h3>The three sources of return</h3>
+    <p>Swensen says every investor, individual or institutional, has exactly three tools. <strong>Volatility timing is not one of them.</strong></p>
+    <div class="grid3">
+      <div class="mini"><div class="t">1. Asset allocation</div><p>The long-term policy decision: what share goes into each asset class. Swensen's go-to concept for diversification ("a free lunch," per Markowitz).</p></div>
+      <div class="mini"><div class="t">2. Market timing</div><p>Short-term <strong>deviations from long-term target weights</strong>. Example from the lecture: you think domestic stocks are expensive and foreign stocks are cheap, so you hold more foreign and less domestic than your target.</p></div>
+      <div class="mini"><div class="t">3. Security selection</div><p>Picking individual securities (or managers) within an asset class to beat that asset class's benchmark.</p></div>
+    </div>
+    <div class="callout trap"><div class="h">Classic trap</div>The domestic-vs-foreign example sounds like "asset allocation" because it shifts weights between asset classes. It's <strong>market timing</strong>, because it's a short-term bet against your long-term targets based on a view about what's cheap.</div>
+    <h4>Why asset allocation dominates</h4>
+    <ul>
+      <li><strong>Roger Ibbotson's study:</strong> asset allocation explains <strong>more than 90% of the variability</strong> of returns in institutional portfolios.</li>
+      <li>Swensen goes further: asset allocation explains <strong>more than 100%</strong> of <em>returns</em>, because market timing and security selection are negative-sum after costs and subtract from returns on average.</li>
+      <li>Security selection is <strong>zero-sum before costs</strong> (every winner relative to the market has a matching loser) and <strong>negative-sum after</strong> fees, commissions, and market impact.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t2-bh"><h3>Buy-and-hold returns, 1925 to 2009</h3>
+    <p>What $1 grew to with income reinvested (log scale below). The point: long-horizon investors should tilt toward equities.</p>
+    <div class="chart" data-chart="swensenBH"></div>
+    <ul>
+      <li><strong>Smallest:</strong> Treasury bills (about 21x, barely beating inflation at about 12x).</li>
+      <li><strong>Largest:</strong> small stocks (about 12,226x).</li>
+      <li>The catch: small stocks are brutal in bad times. A small-stock portfolio bought at the 1929 peak was worth roughly 10 cents on the dollar by mid-1932.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t2-timing"><h3>Market timing evidence</h3>
+    <ul>
+      <li><strong>Investors buy high and sell low.</strong> Morningstar data across 17 domestic equity fund categories: dollar-weighted returns (what investors actually earned) trailed time-weighted returns (what the funds earned) in every category. People pile in after good performance and bail after bad.</li>
+      <li><strong>Internet funds in the tech bubble:</strong> the top funds earned a small positive time-weighted return, but investors lost about $9.9B of the $13.7B they put in, because most of the money came in near the peak.</li>
+      <li><strong>After the 1987 crash</strong>, institutions sold stocks and bought bonds, and endowments took about six years to get back to their pre-crash equity weights.</li>
+    </ul>
+    <p>His fix: <strong>rebalance</strong> to policy targets (sell what went up, buy what went down) instead of trying to time.</p>
+  </div>
+
+  <div class="card" id="t2-eff"><h3>Market efficiency across asset classes</h3>
+    <p>Swensen measures efficiency with the <strong>spread between top-quartile and bottom-quartile manager returns</strong> over 10 years. Narrow spread = efficient market (managers all end up near the index). Wide spread = inefficient market where picking the right manager matters a lot.</p>
+    <div class="chart" data-chart="swensenDisp"></div>
+    <div class="callout exam"><div class="h">Exam angle</div>
+      <strong>Most efficient: bond markets</strong> (about 0.5% spread), then large-cap stocks (about 2%).<br>
+      <strong>Least efficient: venture capital</strong> (about 43% spread), then LBOs, real estate, hedge funds.<br>
+      Takeaway: spend your effort finding top managers in inefficient markets (VC, LBOs). In bonds or large-cap stocks, even a top-quartile manager adds very little, so just index.</div>
+    <div class="callout key"><div class="h">Connects to Topic 1</div>Alpha-seeking managers go where markets are inefficient, so a manager trying to generate alpha is more likely to use a <strong>hedge fund</strong> than ETFs or indexing.</div>
+  </div>
+
+  <div class="card" id="t2-def"><h3>Barron's revisited: his defense</h3>
+    <ul>
+      <li>Diversification only fails <strong>briefly in panics</strong>, when everyone runs to Treasuries. Holding 25 to 35% in Treasuries to prepare for that has a big opportunity cost the rest of the time.</li>
+      <li>Over the long run diversification matters a lot. A Japanese equity-only investor lost about 73% from 1989 to 2009.</li>
+      <li>In the decade to June 2010, U.S. stocks returned about −0.7% a year while alternatives (absolute return, real estate, timber, oil and gas) did much better.</li>
+      <li>Yale's record: 10-year return about 8.9% a year vs. about 4.0% for the average college endowment; 20-year about 13.1% vs. 8.8%.</li>
+    </ul>
+    <h4>Q&A points worth knowing</h4>
+    <ul>
+      <li><strong>For individuals:</strong> a sensible asset allocation using <strong>low-cost index funds</strong>. The people in the middle (trying to be active without the resources) pay high fees for mediocre results.</li>
+      <li><strong>Survivorship bias:</strong> over a third of funds in the CRSP database are dead funds, often merged away, which makes survivor track records look better than reality.</li>
+      <li>Rob Arnott's study: about a 14% chance of beating the market after fees and taxes over 20 years, and that's before loads and survivorship bias.</li>
+      <li><strong>Sharpe ratio criticism:</strong> appraisal-based illiquid assets (real estate, timber) have smoothed returns that understate volatility, so Sharpe comparisons with marketable portfolios are apples to oranges.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ T3 ============ -->
+<article class="topic" id="t3">
+  <div class="topic-head">
+    <div class="kicker">Topic 3</div>
+    <h2>Asset Pricing Models</h2>
+    <p class="lede">The biggest topic on the list. CAPM says only market beta should be priced. The data says otherwise, which is why we have multifactor models, and those same models become the toolkit for evaluating managers in Topics 4 to 6.</p>
+    <div class="sources"><span class="chip">Asset Pricing Models slides (18)</span><span class="chip">Asset_Pricing_Models.xlsx</span><span class="chip">APM Problem Sets 1 & 2</span><span class="chip">Return decomposition example</span><span class="chip">MIT Sloan article</span></div>
+  </div>
+
+  <div class="card"><h3>Learning outcomes <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>Explain the CAPM, including the implications of market beta</li>
+      <li>Explain the security market line (SML)</li>
+      <li>Calculate and interpret the expected return of a security using the CAPM</li>
+      <li>Calculate and interpret CAPM alpha and beta</li>
+      <li>Explain the process of testing the CAPM</li>
+      <li>Explain the Fama-French three-factor and Carhart four-factor models (factor risk premiums vs. factor exposures)</li>
+      <li>Calculate expected return given factor sensitivities and factor risk premiums</li>
+      <li>Understand and interpret regression output for CAPM and multifactor models</li>
+      <li>Understand anomalies and how to build trading strategies on them</li>
+      <li>Evaluate how well CAPM and multifactor models explain anomaly returns</li>
+      <li>Analyze the sources of an active manager's returns relative to a multifactor model</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t3-capm"><h3>CAPM <span class="tag">slide 2</span></h3>
+    <p>An asset's expected return is <strong>completely determined by how it covaries with the market portfolio</strong>.</p>
+    <div class="f">E(r<sub>i</sub>) − r<sub>f</sub> = β<sub>i</sub> × [E(r<sub>m</sub>) − r<sub>f</sub>] &nbsp;&nbsp;&nbsp; β<sub>i</sub> = <span class="frac"><span>Cov(r<sup>e</sup><sub>i</sub>, r<sup>e</sup><sub>m</sub>)</span><span>σ<sup>2</sup><sub>m</sub></span></span><span class="lbl">reward for asset i = risk of asset i × market risk premium</span></div>
+    <h4>The slide's conceptual questions</h4>
+    <details class="qa"><summary>Why is β the relevant measure of risk for an asset?</summary><div class="a">Idiosyncratic (firm-specific) risk can be diversified away for free, so investors aren't compensated for bearing it. The only risk that remains in a diversified portfolio is how the asset moves with the market, which is what beta measures. So only beta (systematic risk) earns a premium. That's why the CAPM risk measure is <strong>beta</strong>, not standard deviation or specific risk.</div></details>
+    <details class="qa"><summary>What is the market risk premium?</summary><div class="a">E(r<sub>m</sub>) − r<sub>f</sub>: the extra return investors demand for holding the market portfolio instead of the risk-free asset. It's the price of one unit of beta.</div></details>
+    <details class="qa"><summary>How do you interpret β &lt; 1 and β &gt; 1?</summary><div class="a"><strong>β &lt; 1:</strong> less systematic risk than the market; it moves less than one-for-one with the market and has a lower required return (defensive). <strong>β &gt; 1:</strong> more systematic risk than the market; amplifies market moves and has a higher required return (aggressive). A stock with β = 1.3 has systematic risk <em>higher than</em> the market as a whole.</div></details>
+    <div class="callout exam"><div class="h">Exam angle</div>According to the CAPM, the risk premium on any stock is <strong>directly related to its beta</strong>. Not to the investor's risk aversion, and not to alpha.</div>
+  </div>
+
+  <div class="card" id="t3-reg"><h3>Beta and alpha as regression coefficients <span class="tag">slides 3 to 4</span></h3>
+    <div class="f">r<sup>e</sup><sub>i,t</sub> = α<sub>i</sub> + β<sub>i</sub> r<sup>e</sup><sub>m,t</sub> + e<sub>i,t</sub><span class="lbl">r<sup>e</sup> = excess return (return minus T-bill rate)</span></div>
+    <ul>
+      <li>The OLS slope is Cov/Var, the exact same definition of beta as the CAPM.</li>
+      <li><strong>Y variable:</strong> the stock's excess return. <strong>X variable:</strong> the excess return on the market (e.g., S&amp;P 500).</li>
+      <li>In Excel: Data → Data Analysis → Regression (Analysis ToolPak). <strong>Don't force the intercept to zero</strong>, because the intercept is alpha. Or use <code>INTERCEPT()</code> and <code>SLOPE()</code>.</li>
+    </ul>
+    <h4>What alpha means</h4>
+    <ul>
+      <li>Alpha is the <strong>abnormal return</strong>: the return above what CAPM says the stock should earn for its beta. Not the expected return, not the excess return.</li>
+      <li>CAPM predicts α = 0 for every asset. Positive alpha → the asset plots <strong>above the SML</strong> (underpriced). Negative alpha → below the SML (overpriced).</li>
+      <li>Shortcut: <span class="f inline">α = actual (or expected) return − [r<sub>f</sub> + β(E(r<sub>m</sub>) − r<sub>f</sub>)]</span></li>
+    </ul>
+    <div class="callout key"><div class="h">Reading regression output</div>Coefficient ÷ standard error = t-stat. <strong>|t| &gt; ~2</strong> (or p-value &lt; 0.05) → statistically significant at 5%. A significant positive intercept = significant alpha. Example from PS1: intercept 0.002, SE 0.0006, t = 3.33, p = 0.001 → significant alpha of 0.2% a month.</div>
+  </div>
+
+  <div class="card" id="t3-sml"><h3>The Security Market Line</h3>
+    <p>The SML plots expected return against <strong>beta</strong>. Its intercept is r<sub>f</sub> and its slope is the market risk premium. Every correctly priced asset sits on it.</p>
+    <div class="chart" data-chart="sml"></div>
+    <div class="callout trap"><div class="h">Don't mix these up</div>The <strong>SML</strong> uses beta on the x-axis and applies to individual assets. The <strong>capital allocation line (CAL)</strong> uses total standard deviation and describes combinations of a risky portfolio with the risk-free asset. When beta portfolios all have similar average returns, that's a flat <strong>SML</strong>, not a flat CAL.</div>
+  </div>
+
+  <div class="card" id="t3-test"><h3>Testing the CAPM <span class="tag">slides 5 to 9</span></h3>
+    <ol>
+      <li><strong>Create trading strategies:</strong> e.g., sort stocks into 5 groups each year on a characteristic, form value-weighted portfolios, rebalance annually.</li>
+      <li><strong>Run the CAPM regression</strong> on each portfolio's historical excess returns.</li>
+      <li><strong>Test H<sub>0</sub>: α<sub>i</sub> = 0.</strong> If CAPM is right, every portfolio's alpha should be zero, and portfolios with higher average returns should have higher betas.</li>
+    </ol>
+    <h4>Class example: quintiles sorted on beta (1964 to 2019, monthly)</h4>
+    <p>Firm beta estimated from the prior five years (min. two) of monthly returns. Results from the class spreadsheet:</p>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Portfolio</th><th class="n">Avg excess return</th><th class="n">CAPM β</th><th class="n">CAPM α (monthly)</th><th class="n">t(α)</th><th class="n">Carhart α</th><th class="n">t(α)</th></tr>
+      <tr><td>Q1 (low beta)</td><td class="n">0.535%</td><td class="n">0.67</td><td class="n pos">0.173%</td><td class="n">2.47</td><td class="n">0.076%</td><td class="n">1.24</td></tr>
+      <tr><td>Q2</td><td class="n">0.610%</td><td class="n">0.90</td><td class="n pos">0.128%</td><td class="n">2.58</td><td class="n">0.074%</td><td class="n">1.60</td></tr>
+      <tr><td>Q3</td><td class="n">0.600%</td><td class="n">1.05</td><td class="n">0.038%</td><td class="n">0.77</td><td class="n">0.035%</td><td class="n">0.71</td></tr>
+      <tr><td>Q4</td><td class="n">0.602%</td><td class="n">1.21</td><td class="n">−0.049%</td><td class="n">−0.80</td><td class="n">−0.058%</td><td class="n">−1.02</td></tr>
+      <tr><td>Q5 (high beta)</td><td class="n">0.620%</td><td class="n">1.49</td><td class="n neg">−0.179%</td><td class="n">−1.69</td><td class="n">−0.103%</td><td class="n">−1.22</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="chart" data-chart="betaCapm"></div>
+      <div class="chart" data-chart="betaCarhart"></div>
+    </div>
+    <details class="qa"><summary>Relation between portfolio rank and α? And β?</summary><div class="a">Beta rises steadily from 0.67 to 1.49 (by construction). Alpha <strong>falls</strong> almost monotonically from +0.17% to −0.18% a month. Average returns are basically flat across quintiles even though beta more than doubles.</div></details>
+    <details class="qa"><summary>Are the differences in α economically large?</summary><div class="a">Yes. The Q1 minus Q5 spread is about 0.35% a month, roughly 4% a year, which is large for a strategy that just sorts on a public number.</div></details>
+    <details class="qa"><summary>Overall assessment of the CAPM?</summary><div class="a">It fails here. CAPM says higher beta should mean higher average return (an upward-sloping SML), but the actual relation is <strong>flat</strong>. Low-beta stocks earn positive alphas and high-beta stocks negative alphas. This is the "betting against beta" anomaly that shows up again in Buffett's Alpha.</div></details>
+    <details class="qa"><summary>Does Carhart's four-factor model improve on CAPM here? (slide 16)</summary><div class="a">Yes. The alphas shrink toward zero and none are statistically significant (all |t| &lt; 2). The factor loadings explain why: low-beta stocks load negatively on SMB and positively on HML (large, value-ish), while high-beta stocks load heavily on SMB (s ≈ 0.57) and negatively on MOM. Note that Frazzini and Pedersen's longer 1926 to 2012 sample still finds significant four- and five-factor alphas for low-beta portfolios (see PS2).</div></details>
+  </div>
+
+  <div class="card" id="t3-anom"><h3>Anomalies <span class="tag">slides 10 to 11</span></h3>
+    <p>An anomaly is a pattern in average returns that CAPM can't explain. CAPM fails to explain strategies formed on:</p>
+    <div class="grid2">
+      <ol style="margin:0">
+        <li>Firm size</li><li>Book-to-market ratio</li><li>Operating profitability / quality (e.g., ROA)</li><li>Investment-to-assets</li><li>Momentum (prior 12-month return)</li>
+      </ol>
+      <ol start="6" style="margin:0">
+        <li>Reversal (prior 60-month return)</li><li>Accruals</li><li>Beta</li><li>Net stock issuance</li><li>Variance of stock return</li>
+      </ol>
+    </div>
+    <h4>Turning an anomaly into a trading strategy</h4>
+    <p>Sort stocks on the characteristic, then go <strong>long the high-return group and short the low-return group</strong>. That long-short portfolio is a <strong>zero-investment portfolio</strong>: equal dollar amounts long and short, so the shorts fund the longs. Run CAPM on it; a significant alpha means CAPM can't explain it.</p>
+    <div class="chart" data-chart="anomaly"></div>
+    <div class="callout exam"><div class="h">Exam angle</div>Momentum has by far the largest CAPM alpha on the slide (about 1.4% a month). Fama and French say <strong>book-to-market and firm size</strong> explain returns better than beta (not "unexpected change in industrial production").</div>
+  </div>
+
+  <div class="card" id="t3-mf"><h3>Multifactor models <span class="tag">slides 12 to 15</span></h3>
+    <div class="f">r<sup>e</sup><sub>i,t</sub> = α<sub>i</sub> + β<sub>i,1</sub>f<sub>1,t</sub> + β<sub>i,2</sub>f<sub>2,t</sub> + … + β<sub>i,K</sub>f<sub>K,t</sub> + e<sub>i,t</sub> &nbsp;&nbsp;&nbsp; E(r<sup>e</sup><sub>i</sub>) = λ<sub>1</sub>β<sub>i,1</sub> + … + λ<sub>K</sub>β<sub>i,K</sub></div>
+    <div class="grid2">
+      <div class="mini"><div class="t">Factor exposure (β<sub>i,k</sub>)</div><p>How sensitive <em>this asset</em> is to factor k. Comes from the regression. Different for every asset.</p></div>
+      <div class="mini"><div class="t">Factor risk premium (λ<sub>k</sub>)</div><p>The reward per unit of exposure to factor k. Same for every asset. <strong>With traded factors, it's just the factor's average return.</strong></p></div>
+    </div>
+    <h4>Fama-French three-factor</h4>
+    <div class="f">r<sup>e</sup><sub>i,t</sub> = α<sub>i</sub> + β<sub>i</sub>MKT<sub>t</sub> + s<sub>i</sub>SMB<sub>t</sub> + h<sub>i</sub>HML<sub>t</sub> + e<sub>i,t</sub></div>
+    <ul>
+      <li><strong>MKT</strong> = market excess return.</li>
+      <li><strong>SMB</strong> ("small minus big") = long small-cap stocks, short large-cap stocks.</li>
+      <li><strong>HML</strong> ("high minus low" book-to-market) = long <strong>value</strong>, short <strong>growth</strong>.</li>
+    </ul>
+    <h4>Carhart four-factor</h4>
+    <div class="f">r<sup>e</sup><sub>i,t</sub> = α<sub>i</sub> + β<sub>i</sub>MKT<sub>t</sub> + s<sub>i</sub>SMB<sub>t</sub> + h<sub>i</sub>HML<sub>t</sub> + u<sub>i</sub>MOM<sub>t</sub> + e<sub>i,t</sub></div>
+    <p><strong>MOM</strong> (also written <strong>UMD</strong>, "up minus down") = long stocks with high prior returns, short stocks with low prior returns.</p>
+    <details class="qa"><summary>In a Fama-French world, what types of stocks have high required returns?</summary><div class="a">Stocks with high exposure to the priced factors: high market beta, <strong>small-cap</strong> (positive s), and <strong>value</strong> (positive h, high book-to-market). Growth stocks and large-caps have <em>lower</em> required returns. (On Quiz 6 this was "value stocks.")</div></details>
+    <details class="qa"><summary>How does this setup differ from the CAPM?</summary><div class="a">Risk is no longer one number. An asset's risk depends on several loadings (β, s, h, u), and each one earns its own premium. Two stocks with the same market beta can have very different expected returns if one is a small value stock and the other a large growth stock.</div></details>
+    <h4>Reading the signs of loadings</h4>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Loading</th><th>Positive means</th><th>Negative means</th></tr>
+      <tr><td>SMB (s)</td><td>Tilts toward small-cap</td><td>Tilts toward large-cap</td></tr>
+      <tr><td>HML (h)</td><td>Tilts toward value (high B/M)</td><td>Tilts toward growth (low B/M)</td></tr>
+      <tr><td>MOM/UMD (u)</td><td>Buys recent winners (trend-chasing)</td><td>Buys recent losers (contrarian)</td></tr>
+      <tr><td>MKT (β)</td><td colspan="2">Above 1 = more systematic risk than market; below 1 = less</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="t3-er"><h3>Calculating expected return from factors</h3>
+    <div class="f">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>1</sub>λ<sub>1</sub> + β<sub>2</sub>λ<sub>2</sub> + …</div>
+    <p><strong>PS2 #8:</strong> market premium 12%, silver premium 3.5%, r<sub>f</sub> = 4%, both betas = 1 → 4 + 12 + 3.5 = <strong>19.5%</strong>.</p>
+    <p><strong>PS2 #9:</strong> market premium 9%, interest-rate premium −1.3%, r<sub>f</sub> = 3.5%, both betas = 1 → 3.5 + 9 − 1.3 = <strong>11.2%</strong>. A negative factor premium lowers expected return.</p>
+    <div class="callout trap"><div class="h">Common trap</div>Factor premiums are already in excess of r<sub>f</sub>, so add r<sub>f</sub> once. Don't subtract r<sub>f</sub> from each premium again.</div>
+  </div>
+
+  <div class="card" id="t3-ps1"><h3>Interpreting CAPM vs. FF3 output: the XYZ Growth Fund <span class="tag">PS1</span></h3>
+    <div class="grid2">
+      <div><h4>CAPM</h4><table class="t"><tr><th></th><th class="n">Coef</th><th class="n">t</th><th class="n">p</th></tr><tr><td>Intercept</td><td class="n">0.002</td><td class="n">3.33</td><td class="n">0.001</td></tr><tr><td>Market</td><td class="n">1.15</td><td class="n">23</td><td class="n">0</td></tr></table></div>
+      <div><h4>Fama-French 3</h4><table class="t"><tr><th></th><th class="n">Coef</th><th class="n">t</th><th class="n">p</th></tr><tr><td>Intercept</td><td class="n">0.0008</td><td class="n">1.6</td><td class="n">0.115</td></tr><tr><td>Market</td><td class="n">1.1</td><td class="n">27.5</td><td class="n">0</td></tr><tr><td>SMB</td><td class="n">0.4</td><td class="n">5</td><td class="n">0</td></tr><tr><td>HML</td><td class="n">−0.3</td><td class="n">−3.33</td><td class="n">0.001</td></tr></table></div>
+    </div>
+    <p>The CAPM alpha is significant, but once you control for size and value it disappears. The fund's "outperformance" was really <strong>small-cap exposure</strong> (s = 0.4) that CAPM mistook for skill. HML = −0.3 confirms it's a growth fund, so its style is <strong>small-cap growth</strong>. Full worked answers are in the Practice tab.</p>
+    <div class="callout exam"><div class="h">The big idea that shows up everywhere</div>Alpha depends on the benchmark model. A manager can have a significant CAPM alpha and zero multifactor alpha. That means their returns came from factor tilts you could buy cheaply yourself, and you shouldn't pay active fees for them.</div>
+  </div>
+
+  <div class="card" id="t3-apps"><h3>Applications: return attribution and portfolio construction <span class="tag">slides 17 to 18</span></h3>
+    <div class="f">Active return = R<sub>p</sub> − R<sub>b</sub> = Return from factor tilts + Security selection</div>
+    <ul>
+      <li><strong>Factor tilt return</strong> = Σ (portfolio sensitivity − benchmark sensitivity) × factor return.</li>
+      <li><strong>Security selection</strong> = active return − factor tilt return (whatever's left over).</li>
+    </ul>
+    <h4>Worked example: Greg Service's "stock picker"</h4>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Factor</th><th class="n">Portfolio</th><th class="n">Benchmark</th><th class="n">Difference</th><th class="n">Factor return</th><th class="n">Contribution</th><th class="n">% of active</th></tr>
+      <tr><td>MKT</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">−0.05</td><td class="n">5.52%</td><td class="n">−0.2760%</td><td class="n">−13.3%</td></tr>
+      <tr><td>SMB</td><td class="n">−1.05</td><td class="n">−1.00</td><td class="n">−0.05</td><td class="n">−3.35%</td><td class="n">0.1675%</td><td class="n">8.1%</td></tr>
+      <tr><td>HML</td><td class="n">0.40</td><td class="n">0.00</td><td class="n">0.40</td><td class="n">5.10%</td><td class="n">2.0400%</td><td class="n">98.4%</td></tr>
+      <tr><td>MOM</td><td class="n">0.05</td><td class="n">0.03</td><td class="n">0.02</td><td class="n">9.63%</td><td class="n">0.1926%</td><td class="n">9.3%</td></tr>
+      <tr class="tot"><td>Factor tilts</td><td></td><td></td><td></td><td></td><td class="n">2.1241%</td><td class="n">102.4%</td></tr>
+      <tr><td>Security selection</td><td></td><td></td><td></td><td></td><td class="n neg">−0.0500%</td><td class="n">−2.4%</td></tr>
+      <tr class="tot"><td>Active return</td><td colspan="4">11.2330% − 9.1589%</td><td class="n">2.0741%</td><td class="n">100%</td></tr>
+    </table></div>
+    <p>He calls himself a stock picker, but his security selection was slightly <strong>negative</strong>. All of his outperformance came from a <strong>value tilt</strong> (HML 0.40 vs. 0). His real style is <strong>large-cap value</strong>. Service should ask whether the value tilt is intentional (style drift vs. a large-cap core mandate) and whether he's worth active fees for exposure that a cheap value index provides.</p>
+    <h4>Portfolio construction</h4>
+    <ul>
+      <li><strong>Passive:</strong> use factor models to replicate an index's factor exposures.</li>
+      <li><strong>Rules-based active</strong> (smart beta): systematically tilt toward size, value, quality, or momentum.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t3-mit"><h3>Reading: "CAPM can cause significant valuation errors" <span class="tag">MIT Sloan, 2020</span></h3>
+    <ul>
+      <li>Study of about 12,000 takeover bids for private firms (1977 to 2015): using CAPM to value targets produced valuation errors averaging <strong>12% to 33% of deal value</strong>.</li>
+      <li>An estimated 73.5% to 90% of CFOs and valuation professionals still use CAPM.</li>
+      <li>CAPM tends to <strong>undervalue high-beta</strong> firms (e.g., tech) and <strong>overvalue low-beta</strong> firms. That's the same flat-SML problem from the beta-sorted portfolios: CAPM overstates the required return on high-beta assets.</li>
+      <li>Bidders' stock prices react more positively when they buy a high-beta target "too cheap."</li>
+      <li><strong>Suggested fix:</strong> start with CAPM but <strong>shrink beta estimates</strong> (Levi and Welch), then cross-check with multifactor models, option-implied info, or multiples.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ T4 ============ -->
+<article class="topic" id="t4">
+  <div class="topic-head">
+    <div class="kicker">Topic 4</div>
+    <h2>Buffett's Alpha</h2>
+    <p class="lede">Frazzini, Kabiller, and Pedersen (Financial Analysts Journal, 2018). Buffett's returns aren't luck or magic. They're a reward for <strong>leveraging cheap, safe, high-quality stocks</strong>, and the leverage is unusually cheap.</p>
+    <div class="sources"><span class="chip">Buffett's Alpha (required reading)</span><span class="chip">Study guide</span><span class="chip">In-class 13</span><span class="chip">Quiz 6 Fund XYZ</span></div>
+  </div>
+
+  <div class="card"><h3>Learning outcomes <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>Compare Buffett's track record and that of the market</li>
+      <li>Understand the magnitude and costs of Buffett's leverage</li>
+      <li>Compare the performance of Buffett's public and private portfolios</li>
+      <li>Understand Buffett's factor exposure</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t4-puzzle"><h3>The central puzzle</h3>
+    <p>Standard academic factors (market, size, value, momentum) <strong>can't explain</strong> Buffett's performance, so his alpha has been treated as a mystery. Efficient-market supporters (Michael Jensen, 1984) argued he might just be the lucky winner of a coin-flipping contest. Buffett's counter: too many winners come from the same "Graham-and-Doddsville" for it to be luck. The paper tests this by adding two newer factors (BAB and QMJ).</p>
+  </div>
+
+  <div class="card" id="t4-record"><h3>Track record, 1976 to 2017</h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th></th><th class="n">Berkshire</th><th class="n">U.S. market</th></tr>
+      <tr><td>Avg annual excess return (over T-bills)</td><td class="n"><strong>18.6%</strong></td><td class="n">7.5%</td></tr>
+      <tr><td>Volatility</td><td class="n"><strong>23.5%</strong></td><td class="n">15.3%</td></tr>
+      <tr><td>Sharpe ratio</td><td class="n"><strong>0.79</strong></td><td class="n">0.49</td></tr>
+      <tr><td>Market beta</td><td class="n">0.69</td><td class="n">1.00</td></tr>
+      <tr><td>Information ratio</td><td class="n">0.64</td><td class="n">0</td></tr>
+    </table></div>
+    <ul>
+      <li>$1 invested in October 1976 grew to over <strong>$3,685</strong> by March 2017.</li>
+      <li>Sharpe ratio is about <strong>1.6x the market's</strong>.</li>
+      <li>Berkshire was <strong>more volatile</strong> than the market, not less. (In-class 13 trap.)</li>
+      <li>Rough patches: from mid-1998 to early 2000, Berkshire lost 44% while the market gained 32%. His reputation and corporate structure let him stay the course.</li>
+      <li><strong>Rankings:</strong> top 3% of all mutual funds, top 7% of all stocks. Among stocks and funds with a <strong>40+ year history</strong>, Berkshire has the <strong>highest Sharpe ratio and information ratio</strong>. If you could pick one stock in 1976, it would be Berkshire.</li>
+    </ul>
+    <details class="qa"><summary>Why look at the Sharpe ratio and information ratio, not just average return?</summary><div class="a">High average returns can come from just taking more risk or leverage. The Sharpe ratio adjusts for total risk, and the information ratio (alpha ÷ residual volatility, relative to the market) adjusts for market exposure. Also, stocks and funds with the very highest Sharpe ratios tend to be ones with short histories that got lucky, which is why the paper focuses on 40-year survivors.</div></details>
+  </div>
+
+  <div class="card" id="t4-lev"><h3>Leverage: magnitude and cost</h3>
+    <div class="f">L<sub>t</sub> = <span class="frac"><span>TA<sup>MV</sup><sub>t</sub> − Cash<sup>MV</sup><sub>t</sub></span><span>Equity<sup>MV</sup><sub>t</sub></span></span><span class="lbl">total assets minus cash, over market value of equity</span></div>
+    <ul>
+      <li><strong>Average leverage ≈ 1.7 to 1.</strong> (Using equity + debt + float over equity gives about 1.4 to 1.) Berkshire's 23.5% stock volatility is about 1.4x the 16.2% volatility of its public stock portfolio, consistent with leverage around 1.4.</li>
+      <li><strong>Leverage alone doesn't explain it.</strong> Levering the market 1.7x gives about a 12.7% excess return, far below Berkshire's 18.6%, and would have a higher beta than Buffett's.</li>
+    </ul>
+    <h4>Where the leverage comes from (and why it's cheap)</h4>
+    <div class="grid2">
+      <div class="mini"><div class="t">Insurance float</div><p>Premiums collected up front, claims paid later: basically a loan. About <strong>35% of liabilities</strong>. Average cost about <strong>1.72%</strong> a year, roughly <strong>3 percentage points below the T-bill rate</strong>.</p></div>
+      <div class="mini"><div class="t">Deferred taxes</div><p>Accelerated depreciation works like an interest-free loan (e.g., $28B of deferred tax liabilities in 2011).</p></div>
+      <div class="mini"><div class="t">Highly rated debt</div><p>AAA-rated from 1989 to 2009. In 2002 Berkshire issued the first-ever negative-coupon security.</p></div>
+      <div class="mini"><div class="t">Selling derivatives</div><p>Writing index puts and credit default contracts, mostly without collateral requirements: both financing and income, since investors pay up for embedded leverage.</p></div>
+    </div>
+    <div class="callout exam"><div class="h">Exam angle</div>What makes Buffett's leverage different? It includes <strong>low-cost insurance float and deferred taxes</strong>. Not high-interest corporate debt, not private equity financing.</div>
+  </div>
+
+  <div class="card" id="t4-pp"><h3>Public stocks vs. private companies</h3>
+    <p><strong>Method:</strong> public holdings come from Berkshire's quarterly <strong>13F filings</strong> (rebuilt as a mimicking portfolio). Private holdings can't be observed directly, so they're backed out as a residual: <span class="f inline">Private = Total assets − Public − Cash</span></p>
+    <ul>
+      <li>On average about <strong>65% private / 35% public</strong> (1980 to 2017). Private share grew from under 20% in the early 1980s to over 78% in 2017.</li>
+    </ul>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th></th><th class="n">Berkshire</th><th class="n">Public stocks (13F)</th><th class="n">Private holdings</th><th class="n">Market</th></tr>
+      <tr><td>Beta</td><td class="n">0.69</td><td class="n">0.77</td><td class="n">0.29</td><td class="n">1.00</td></tr>
+      <tr><td>Avg excess return</td><td class="n">18.6%</td><td class="n">12.0%</td><td class="n">9.3%</td><td class="n">7.5%</td></tr>
+      <tr><td>Volatility</td><td class="n">23.5%</td><td class="n">16.2%</td><td class="n">20.6%</td><td class="n">15.3%</td></tr>
+      <tr><td>Sharpe ratio</td><td class="n">0.79</td><td class="n"><strong>0.74</strong></td><td class="n">0.45</td><td class="n">0.49</td></tr>
+    </table></div>
+    <p><strong>The public stocks performed best</strong> (higher Sharpe than the private companies). So Buffett's skill comes more from <strong>stock selection</strong> than from his effect on management as a CEO. Berkshire overall beats both pieces because it's leveraged and diversified across them.</p>
+  </div>
+
+  <div class="card" id="t4-fac"><h3>Factor exposures: what kind of stocks does he buy?</h3>
+    <div class="f">r<sub>t</sub> − r<sup>f</sup><sub>t</sub> = α + β<sub>1</sub>MKT + β<sub>2</sub>SMB + β<sub>3</sub>HML + β<sub>4</sub>UMD + β<sub>5</sub>BAB + β<sub>6</sub>QMJ + ε</div>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Berkshire stock</th><th class="n">CAPM</th><th class="n">+ SMB, HML, UMD</th><th class="n">+ BAB</th><th class="n">+ BAB + QMJ</th></tr>
+      <tr><td>Alpha (annual)</td><td class="n"><strong>13.4%</strong> (4.01)</td><td class="n"><strong>11.0%</strong> (3.30)</td><td class="n"><strong>8.5%</strong> (2.55)</td><td class="n">5.4% (1.55)</td></tr>
+      <tr><td>MKT</td><td class="n">0.69</td><td class="n">0.83</td><td class="n">0.83</td><td class="n">0.95</td></tr>
+      <tr><td>SMB</td><td class="n"></td><td class="n">−0.29</td><td class="n">−0.30</td><td class="n">−0.13</td></tr>
+      <tr><td>HML</td><td class="n"></td><td class="n">0.47</td><td class="n">0.31</td><td class="n">0.40</td></tr>
+      <tr><td>UMD</td><td class="n"></td><td class="n">0.06 (n.s.)</td><td class="n">−0.02</td><td class="n">−0.05</td></tr>
+      <tr><td>BAB</td><td class="n"></td><td class="n"></td><td class="n">0.33</td><td class="n">0.27</td></tr>
+      <tr><td>QMJ</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.47</td></tr>
+    </table></div>
+    <p class="note">t-stats in parentheses. For the <strong>public stock portfolio</strong>, alpha drops from 5.8% (CAPM) to an insignificant <strong>0.3%</strong> once BAB and QMJ are included.</p>
+    <div class="grid2">
+      <div class="mini"><div class="t">Negative SMB</div><p>Buys <strong>large-cap</strong> stocks.</p></div>
+      <div class="mini"><div class="t">Positive HML</div><p>Buys <strong>value</strong> (cheap, high book-to-market) stocks.</p></div>
+      <div class="mini"><div class="t">Insignificant UMD</div><p>Doesn't chase trends. <strong>Momentum is the factor he doesn't significantly load on.</strong></p></div>
+      <div class="mini"><div class="t">Positive BAB and QMJ</div><p>Buys <strong>safe (low-beta)</strong> and <strong>high-quality</strong> stocks.</p></div>
+    </div>
+    <h4>The two new factors</h4>
+    <ul>
+      <li><strong>BAB (betting against beta):</strong> long low-beta stocks, short high-beta stocks, each side <strong>scaled (levered) to be beta-neutral</strong>. Captures the flat SML from Topic 3.</li>
+      <li><strong>QMJ (quality minus junk):</strong> long high-quality companies (profitable, growing, safe, high payout), short low-quality "junk."</li>
+    </ul>
+    <div class="callout exam"><div class="h">Bottom line</div>Adding BAB and QMJ makes Berkshire's alpha <strong>statistically insignificant</strong> (though the point estimate only drops by about half). Buffett's edge = <strong>leveraging safe, high-quality, cheap stocks</strong> systematically. Buffett tends to invest in <strong>low-beta</strong> stocks, not high-beta. Buffett's own line: he likes buying quality merchandise when it's marked down.</div>
+    <div class="callout key"><div class="h">Connects to Quiz 6</div>Fund XYZ (1976 to 2021) in Quiz 6 has β = 0.70, significant CAPM and Carhart alphas, negative SMB, positive HML, insignificant MOM. That's basically Berkshire: large-cap value, systematic risk below the market, plots above the SML.</div>
+  </div>
+
+  <div class="card" id="t4-sys"><h3>A systematic Buffett-style portfolio</h3>
+    <ul>
+      <li>The authors built a diversified portfolio matching Berkshire's market beta and factor tilts, then levered it to Berkshire's idiosyncratic volatility.</li>
+      <li>It performed <strong>comparably to Berkshire</strong>, and tracked Buffett's public stock portfolio especially closely (correlation about 73%).</li>
+      <li>Caveat: simulated portfolios have no transaction costs and the benefit of hindsight.</li>
+      <li>This doesn't make Buffett less impressive. He picked these principles decades before the academic papers, found cheap leverage, and stuck with it through ugly drawdowns.</li>
+    </ul>
+    <details class="qa"><summary>Does the magnitude of Buffett's leverage fully explain how he beats the market?</summary><div class="a"><strong>False.</strong> Leverage explains only part of it. A 1.7x levered market gives about 12.7% vs. Berkshire's 18.6%. The rest comes from what he buys (safe, quality, value stocks).</div></details>
+  </div>
+</article>
+
+<!-- ============ T5 ============ -->
+<article class="topic" id="t5">
+  <div class="topic-head">
+    <div class="kicker">Topic 5</div>
+    <h2>Case: Smart Beta ETFs and Factor Investing</h2>
+    <p class="lede">Kellogg case (Braun, 2018). It's early 2015 and iShares is deciding whether to launch multifactor smart beta ETFs. The case is really a tour of the factors behind Fama-French and how ETFs package them.</p>
+    <div class="sources"><span class="chip">SmartBetaETFs case</span><span class="chip">SmartBeta.xlsx</span><span class="chip">Assignment 2 Part 1</span><span class="chip">Additional practice</span></div>
+  </div>
+
+  <div class="card"><h3>Questions you should be able to answer <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>What is the rationale behind the size factor, and why do smaller firms tend to have higher returns?</li>
+      <li>What relationship does value (book-to-market) have with returns? How do you calculate B/M?</li>
+      <li>How is profitability defined, and how does it relate to returns?</li>
+      <li>How does investment relate to returns? What is the momentum factor?</li>
+      <li>How are SMB, HML, RMW, and CMA constructed?</li>
+      <li>What is a smart beta portfolio?</li>
+      <li>How do smart beta ETFs blend passive and active management?</li>
+      <li>What are dividend ETFs and minimum-volatility ETFs?</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t5-beta"><h3>Starting point: beta doesn't explain returns</h3>
+    <p>Sorting stocks into beta quintiles (1964 to 2014) shows <strong>no strong upward relationship</strong> between beta and average return, contrary to CAPM. So Fama and French looked for other characteristics that do.</p>
+  </div>
+
+  <div class="card" id="t5-factors"><h3>The factors, one by one</h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th style="width:15%">Factor</th><th style="width:22%">Measure</th><th style="width:20%">Relation to returns</th><th>Why (the case's rationale)</th></tr>
+      <tr><td><strong>Size</strong></td><td>Market cap (price × shares outstanding)</td><td><strong>Negative:</strong> small firms earn higher average returns</td><td>Small firms have lower earnings on assets. Size may proxy for risks: (1) <strong>liquidity risk</strong>: small stocks trade less often, so investors demand a premium; (2) <strong>information uncertainty</strong>: small firms aren't followed much by investment banks/analysts and have more volatile fundamentals.</td></tr>
+      <tr><td><strong>Value</strong></td><td><strong>Book-to-market</strong> = book value of equity (assets − liabilities) ÷ market cap</td><td><strong>Positive:</strong> high B/M (value) stocks earn more</td><td>Fama-French: high B/M firms are <strong>less profitable and relatively distressed</strong>, so they're riskier. Low B/M firms (<strong>growth</strong>) have high, sustained returns on capital, so they're less risky. Also: you buy a lot of book assets per dollar.</td></tr>
+      <tr><td><strong>Profitability</strong> (quality)</td><td><strong>Operating profit ÷ book value</strong>. Operating profit = revenue − COGS − SG&amp;A − interest expense</td><td><strong>Positive:</strong> more profitable firms earn more</td><td>Firms with productive assets should earn more than firms with unproductive assets. Think of it as another dimension of value: buy productive assets, sell unproductive ones.</td></tr>
+      <tr><td><strong>Investment</strong> (quality)</td><td><strong>% change in total assets</strong> over a year</td><td><strong>Negative:</strong> conservative (low-investment) firms earn more</td><td>Holding expected revenue constant, higher investment means lower future expected earnings, so lower expected returns. Low investment = higher quality (not depressing earnings or stressing the balance sheet).</td></tr>
+      <tr><td><strong>Momentum</strong></td><td>Prior-year price appreciation</td><td><strong>Positive:</strong> past winners keep winning, losers keep losing (short term)</td><td><strong>Rational view:</strong> high-momentum firms carry more cash-flow risk or higher discount rates. <strong>Behavioral view:</strong> cognitive biases; investors extrapolate past performance (herding). Fama-French (2016) find momentum insignificant after their five factors; others disagree.</td></tr>
+    </table></div>
+    <div class="callout trap"><div class="h">Common traps</div>
+      <ul style="margin:0">
+        <li>Small firms do <strong>not</strong> have higher liquidity, and they're not "always more profitable." Their premium is compensation for <em>less</em> liquidity and more risk.</li>
+        <li>A high B/M ratio means a <strong>value</strong> stock, not growth.</li>
+        <li>Profitability is scaled by <strong>book value</strong>, not market cap.</li>
+        <li>Momentum is about <strong>past returns</strong>, not profitability.</li>
+        <li>The value premium story is about value firms being <strong>distressed and riskier</strong>, not "higher expected growth."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" id="t5-build"><h3>How the long-short factors are built</h3>
+    <p>Two standard approaches for factor portfolios:</p>
+    <ul>
+      <li><strong>Long-only:</strong> just hold the decile with the highest average return (e.g., the smallest firms).</li>
+      <li><strong>Long-short (Fama-French):</strong> highest-return decile minus lowest-return decile. Fama-French actually use the bottom and top <strong>30%</strong>, not deciles.</li>
+    </ul>
+    <div class="grid2">
+      <div class="mini"><div class="t">SMB (small minus big)</div><p>Return on small-cap stocks minus return on large-cap stocks.</p></div>
+      <div class="mini"><div class="t">HML (high minus low)</div><p>Highest B/M (value) minus lowest B/M (growth).</p></div>
+      <div class="mini"><div class="t">RMW (robust minus weak)</div><p>Most profitable firms minus least profitable firms.</p></div>
+      <div class="mini"><div class="t">CMA (conservative minus aggressive)</div><p>Lowest investment firms minus highest investment firms.</p></div>
+    </div>
+    <p>The Fama-French <strong>five-factor model</strong> (2015) = MKT + SMB + HML + RMW + CMA. The case's six-factor version adds momentum.</p>
+  </div>
+
+  <div class="card" id="t5-sb"><h3>What is smart beta?</h3>
+    <p>There's no single definition, but the common theme: <strong>a rules-based portfolio that weights stocks on fundamentals or return characteristics (B/M, profitability, momentum) instead of market cap</strong>. Smart beta ETFs are proxies for the factor portfolios. Other names: strategic beta, active beta, enhanced index, alternative beta, scientific beta.</p>
+    <div class="grid2">
+      <div class="mini"><div class="t">Why it's passive</div><p>It mechanically tracks a <strong>factor index</strong>. No portfolio manager input, no hunting for mispriced securities. Construction is rules-based, transparent, and low-cost.</p></div>
+      <div class="mini"><div class="t">Why it's active</div><p>Its <strong>weights deviate from market-cap weights</strong>. Asness's point: every tilt needs someone on the other side. For every value tilter, someone must overweight growth, since everything adds up to the market portfolio.</p></div>
+    </div>
+    <div class="callout key"><div class="h">Other smart beta ETFs</div>
+      <strong>Dividend ETFs</strong> hold stocks with <strong>high dividend yields</strong> to capture potentially higher returns. (Largest smart beta category by assets.) Fama-French think B/M and profitability predict returns better than dividend yield.<br>
+      <strong>Minimum-volatility ETFs</strong> hold <strong>low-volatility</strong> stocks, based on evidence that low-risk stocks earn higher average returns than high-risk ones (related to betting against beta).<br>
+      <strong>Multifactor ETFs</strong> give exposure to two or more factors at once.</div>
+  </div>
+
+  <div class="card" id="t5-method"><h3>Construction methodology</h3>
+    <p><strong>No common methodology</strong> is used across firms. Each uses different variables and weighting methods, so ETFs with the same objective can perform differently.</p>
+    <h4>Fundamental indexing (Research Affiliates)</h4>
+    <div class="f">w<sub>i,j</sub> = <span class="frac"><span>F<sub>i,j</sub></span><span>Σ<sub>i=1..N</sub> F<sub>i,j</sub></span></span><span class="lbl">weight = firm's value of variable j ÷ sum across all firms</span></div>
+    <p>RAFI Value uses sales, cash flow, dividends, and book value, averaging the weights and re-standardizing.</p>
+    <h4>Z-scores (MSCI, used by iShares)</h4>
+    <div class="f">z<sub>i,j</sub> = <span class="frac"><span>F<sub>i,j</sub> − μ(F<sub>j</sub>)</span><span>σ(F<sub>j</sub>)</span></span><span class="lbl">how many standard deviations from the mean</span></div>
+    <p>Better than fundamental indexing because it accounts for <strong>dispersion</strong>, not just the level. With several variables, compute a z-score for each, average them, and re-standardize.</p>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>iShares ETF</th><th>MSCI index</th><th>Weighting basis</th></tr>
+      <tr><td>SIZE</td><td>USA Risk Weighted</td><td>Risk of the stocks (not a traditional small-cap fund)</td></tr>
+      <tr><td><strong>VLUE</strong></td><td>USA Enhanced Value</td><td><strong>Forward P/E, EV/operating cash flow, price-to-book</strong></td></tr>
+      <tr><td>QUAL</td><td>USA Quality</td><td>ROE, debt-to-equity, earnings variability</td></tr>
+      <tr><td>MTUM</td><td>USA Momentum</td><td>6- and 12-month returns, scaled by volatility</td></tr>
+    </table></div>
+    <p><strong>Top-down vs. bottom-up multifactor:</strong> competitors averaged single-factor indexes (top-down). MSCI weights each stock by the average of its individual z-scores for size, value, quality, and momentum (bottom-up), which MSCI claims gives more factor exposure.</p>
+  </div>
+
+  <div class="card" id="t5-fi"><h3>Factor investing and timing</h3>
+    <ul>
+      <li><strong>Factor investing</strong> diversifies across factor portfolios instead of (or in addition to) asset classes.</li>
+      <li>Factors are cyclical in different ways: size and value do best early in expansions; momentum and quality at the start of contractions. Quality and momentum outperform when rates fall; value and size when rates rise. Mixing them smooths the ride.</li>
+      <li><strong>Factor (style) timing</strong> = switching between factors to anticipate conditions. Asness (AQR) finds timing weak and says pick factors you believe in and diversify across them. Arnott (Research Affiliates) argues tilting toward factors that are cheap vs. history helps.</li>
+    </ul>
+    <h4>Market facts</h4>
+    <ul>
+      <li>U.S. smart beta ETF assets: about $1.5B (2003) to about $160B (2014), a 47% annual growth rate.</li>
+      <li>Number of funds: 6 to 277; share of the U.S. ETF market: 1% to 8%.</li>
+      <li>Dividend ETFs held the most assets; momentum the least.</li>
+      <li>The case's open question: individual factor portfolios have outperformed market-cap portfolios, but there's no such evidence yet for <strong>multifactor</strong> portfolios.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t5-styles"><h3>Classifying a factor approach <span class="tag">practice problem 2</span></h3>
+    <p>A manager who scores securities on factors (P/E, 12-month price change), keeps market beta near 1, holds ~400 of 2,000 names, and caps active risk, sector deviations, and turnover is running a <strong>long-only multifactor</strong> approach. Not "fundamental" (it's rules-based scoring), and not "hedged" (no shorts, beta ≈ 1).</p>
+  </div>
+</article>
+
+<!-- ============ T6 ============ -->
+<article class="topic" id="t6">
+  <div class="topic-head">
+    <div class="kicker">Topic 6</div>
+    <h2>Performance Evaluation</h2>
+    <p class="lede">The most calculation-heavy topic. Know when a manager deserves fees, the three components of evaluation, BHB attribution, and the five risk-adjusted measures cold.</p>
+    <div class="sources"><span class="chip">Performance Evaluation slides (13)</span><span class="chip">Worksheet</span><span class="chip">BHB example</span><span class="chip">sortino.xlsx</span><span class="chip">Additional practice</span></div>
+  </div>
+
+  <div class="card"><h3>Learning outcomes <span class="tag">from the topic list</span></h3>
+    <ul class="outcomes">
+      <li>Describe when we should and should not compensate a portfolio manager</li>
+      <li>Explain performance measurement, attribution, and appraisal, and how they relate</li>
+      <li>Do a performance attribution analysis given sector weights and returns: pure sector allocation, within-sector selection, and allocation/selection interaction</li>
+      <li>Compute, compare, and contrast alpha, Treynor, Sharpe, Sortino, and Appraisal ratio, and evaluate one or more portfolios with them</li>
+    </ul>
+  </div>
+
+  <div class="card" id="t6-pay"><h3>When to pay a manager <span class="tag">slides 2 to 3</span></h3>
+    <div class="grid2">
+      <div class="mini"><div class="t">Pay for</div><ul><li>Returns <strong>higher than we could earn on our own</strong> through a passive strategy</li><li>That are abnormal after accounting for <strong>systematic risk</strong> and <strong>tracking error</strong> (idiosyncratic risk vs. the benchmark)</li><li>Ways to get there: market timing, style/sector timing, security selection</li></ul></div>
+      <div class="mini"><div class="t">Don't pay for</div><ul><li>Strategies we could replicate ourselves with <strong>simple ex ante rules</strong></li><li>Buying small stocks</li><li>Buying high B/M (value) stocks</li><li>Buying high-momentum stocks</li></ul></div>
+    </div>
+    <p>In practice, mutual fund managers are almost always judged against a <strong>passive benchmark</strong>.</p>
+  </div>
+
+  <div class="card" id="t6-comp"><h3>Three components of performance evaluation <span class="tag">slide 4</span></h3>
+    <div class="grid3">
+      <div class="mini"><div class="t">Measurement</div><p><strong>What</strong> was the performance? Calculating returns and risk.</p></div>
+      <div class="mini"><div class="t">Attribution</div><p><strong>Why</strong> did it happen? Explains <strong>how</strong> the excess return or risk was achieved (sources of out/underperformance).</p></div>
+      <div class="mini"><div class="t">Appraisal</div><p>Was it <strong>luck or skill</strong>? Uses risk, return, and attribution results to assess the <strong>quality</strong> of performance.</p></div>
+    </div>
+    <div class="callout trap"><div class="h">Worksheet traps</div>"Measures excess performance" = measurement. "Explains how excess performance or risk was achieved" = <strong>attribution</strong>. "Identifies sources" and "decomposes risk and return" also describe attribution. "Uses risk, return, and attribution analyses to assess quality" = <strong>appraisal</strong>.</div>
+  </div>
+
+  <div class="card" id="t6-bhb"><h3>Attribution: the Brinson-Hood-Beebower model <span class="tag">slides 12 to 13</span></h3>
+    <div class="f">A<sub>i</sub> = (w<sub>P,i</sub> − w<sub>B,i</sub>) × R<sub>B,i</sub> &nbsp;&nbsp; S<sub>i</sub> = w<sub>B,i</sub> × (R<sub>P,i</sub> − R<sub>B,i</sub>) &nbsp;&nbsp; I<sub>i</sub> = (w<sub>P,i</sub> − w<sub>B,i</sub>) × (R<sub>P,i</sub> − R<sub>B,i</sub>)</div>
+    <div class="grid3">
+      <div class="mini"><div class="t">Allocation</div><p>Over/underweighting sectors. Uses the weight difference × <strong>benchmark</strong> sector return.</p></div>
+      <div class="mini"><div class="t">Selection</div><p>Picking better securities within a sector. Uses <strong>benchmark</strong> weight × return difference.</p></div>
+      <div class="mini"><div class="t">Interaction</div><p>Weight difference × return difference. Positive if you overweight where you also picked well.</p></div>
+    </div>
+    <p>Check: A + S + I = R<sub>P</sub> − R<sub>B</sub> (active return).</p>
+    <h4>Slide 13 example (worked)</h4>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Sector</th><th class="n">w<sub>P</sub></th><th class="n">w<sub>B</sub></th><th class="n">R<sub>P</sub></th><th class="n">R<sub>B</sub></th><th class="n">Allocation</th><th class="n">Selection</th><th class="n">Interaction</th></tr>
+      <tr><td>Energy</td><td class="n">50%</td><td class="n">50%</td><td class="n">18%</td><td class="n">10%</td><td class="n">0.0%</td><td class="n">4.0%</td><td class="n">0.0%</td></tr>
+      <tr><td>Health care</td><td class="n">30%</td><td class="n">20%</td><td class="n">−3%</td><td class="n">−2%</td><td class="n">−0.2%</td><td class="n">−0.2%</td><td class="n">−0.1%</td></tr>
+      <tr><td>Financials</td><td class="n">20%</td><td class="n">30%</td><td class="n">10%</td><td class="n">12%</td><td class="n">−1.2%</td><td class="n">−0.6%</td><td class="n">0.2%</td></tr>
+      <tr class="tot"><td>Total</td><td></td><td></td><td class="n">10.1%</td><td class="n">8.2%</td><td class="n neg">−1.4%</td><td class="n pos">3.2%</td><td class="n pos">0.1%</td></tr>
+    </table></div>
+    <p>The manager outperformed by <strong>1.9%</strong> (10.1 − 8.2) = −1.4 + 3.2 + 0.1. Good stock picking (especially energy) more than offset bad sector bets (underweighting financials, the best sector).</p>
+    <h4>Interpreting BHB results (from the BHB example handout)</h4>
+    <ul>
+      <li>Negative <strong>selection</strong> in a region → the manager's securities in that region <strong>underperformed that region's benchmark</strong>.</li>
+      <li>Positive <strong>allocation</strong> can come from <strong>underweighting an underperforming</strong> region (negative benchmark return × negative weight difference = positive), or overweighting an outperforming one.</li>
+      <li>Compare total allocation vs. total selection to say which decisions were better overall.</li>
+    </ul>
+    <div class="callout exam"><div class="h">Exam angle</div>Sign logic beats memorization. Allocation is positive when you overweight a sector with a <em>positive</em> benchmark return or underweight one with a <em>negative</em> benchmark return. Note the sheet's allocation formula uses the raw benchmark sector return R<sub>B,i</sub>.</div>
+  </div>
+
+  <div class="card" id="t6-ratios"><h3>Risk-adjusted performance measures <span class="tag">slides 5 to 10</span></h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th style="width:14%">Measure</th><th style="width:28%">Formula</th><th style="width:18%">Risk used</th><th>Notes and when to use</th></tr>
+      <tr><td><strong>Sharpe</strong></td><td>(r̄<sub>i</sub> − r̄<sub>f</sub>) ÷ σ<sub>i</sub></td><td>Total risk (std. dev.)</td><td>Best when the portfolio is the investor's <strong>entire</strong> holding. Assumes investors don't care whether volatility is upside or downside, and that returns aren't skewed.</td></tr>
+      <tr><td><strong>Treynor</strong></td><td>(r̄<sub>i</sub> − r̄<sub>f</sub>) ÷ β<sub>i</sub></td><td>Systematic risk (beta)</td><td>For a portfolio that's one piece of a diversified whole. <strong>Ignores unsystematic risk</strong>. Don't use for <strong>negative-beta</strong> portfolios.</td></tr>
+      <tr><td><strong>Sortino</strong></td><td>(r̄<sub>i</sub> − r̄<sub>MAR</sub>) ÷ σ<sub>D</sub></td><td>Downside deviation below the MAR</td><td>Only penalizes returns below a minimum acceptable return. Use when return distributions <strong>aren't symmetric</strong> (e.g., option writing).</td></tr>
+      <tr><td><strong>Jensen's alpha</strong></td><td>Intercept of r<sup>e</sup><sub>i</sub> = α + βr<sup>e</sup><sub>m</sub> + e</td><td>Systematic (via CAPM)</td><td>Positive alpha = outperformed on a risk-adjusted basis. It's the <strong>maximum extra fee you should be willing to pay</strong> (ex post). Can also be estimated vs. Carhart 4-factor.</td></tr>
+      <tr><td><strong>Appraisal ratio</strong></td><td>α<sub>i</sub> ÷ σ(e<sub>i</sub>)</td><td>Idiosyncratic risk (tracking error)</td><td>Alpha per unit of active risk. Numerator: ability to beat the benchmark risk-adjusted. Denominator: the <strong>"cost" of active management</strong>. Can also be vs. a multifactor model.</td></tr>
+    </table></div>
+    <h4>Sortino's downside deviation</h4>
+    <div class="f">σ<sub>D</sub> = [ Σ<sub>t=1..N</sub> min(r<sub>t</sub> − r<sub>MAR</sub>, 0)<sup>2</sup> ÷ N ]<sup>1/2</sup><span class="lbl">divide by ALL N periods, not just the bad ones</span></div>
+    <p><strong>Class Excel example</strong> (MAR = 4%, 10 years of returns 6, 8, −1, 18, 12, 3, −4, 5, 2, 11%): shortfalls are −5, −1, −8, −2%. Squares sum to 0.0094. σ<sub>D</sub> = √(0.0094 / 10) = 3.07%. Average return 6%, so Sortino = (6 − 4) / 3.07 = <strong>0.65</strong>.</p>
+    <div class="callout trap"><div class="h">Sortino traps</div>Years at or above the MAR count as <strong>zero</strong> but still count in N. And the numerator subtracts the <strong>MAR</strong>, not r<sub>f</sub>.</div>
+    <h4>Why multifactor alpha? (slide 9)</h4>
+    <p>Two benefits of evaluating against Carhart instead of CAPM: (1) it controls for exposure to <strong>multiple sources of risk</strong>, and (2) it controls for <strong>strategies you can implement without paying the manager</strong> (size, value, momentum tilts).</p>
+  </div>
+
+  <div class="card" id="t6-ex"><h3>Slide 11 example: Fund A vs. Fund B <span class="tag">monthly %</span></h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th></th><th class="n">r̄</th><th class="n">σ</th><th class="n">α</th><th class="n">β</th><th class="n">σ(e)</th><th class="n">Sharpe</th><th class="n">Treynor</th><th class="n">Appraisal</th></tr>
+      <tr><td>Fund A</td><td class="n">0.838</td><td class="n">3.870</td><td class="n">0.164</td><td class="n">0.920</td><td class="n">1.124</td><td class="n"><strong>0.2155</strong></td><td class="n"><strong>0.9065</strong></td><td class="n"><strong>0.1459</strong></td></tr>
+      <tr><td>Fund B</td><td class="n">0.862</td><td class="n">4.270</td><td class="n">0.106</td><td class="n">1.034</td><td class="n">0.951</td><td class="n">0.2009</td><td class="n">0.8298</td><td class="n">0.1115</td></tr>
+      <tr><td>Market</td><td class="n">0.732</td><td class="n">4.032</td><td class="n">0</td><td class="n">1</td><td class="n"></td><td class="n">0.1806</td><td class="n">0.728</td><td class="n"></td></tr>
+    </table></div>
+    <p>r̄<sub>f</sub> = 0.004. Fund B had the higher raw return, but <strong>Fund A wins on every risk-adjusted measure</strong> (Sharpe, Treynor, alpha, appraisal). Both beat the market.</p>
+  </div>
+</article>
+
+<!-- ============ T7 ============ -->
+<article class="topic" id="t7">
+  <div class="topic-head">
+    <div class="kicker">Big picture</div>
+    <h2>How It All Connects</h2>
+    <p class="lede">The topics on this exam are one story told six ways. If you can explain this page, you can handle most of the conceptual questions.</p>
+  </div>
+  <div class="card"><h3>The storyline</h3>
+    <ol>
+      <li><strong>Efficiency decides active vs. passive</strong> (Topic 1). If prices reflect information, don't pay for active management.</li>
+      <li><strong>Efficiency varies by market</strong> (Topic 2). Bonds and large-cap stocks are efficient (index them). VC and LBOs are inefficient (manager choice matters). Asset allocation drives most of your result anyway.</li>
+      <li><strong>CAPM says only beta is priced, but it fails</strong> (Topic 3). Size, value, profitability, investment, momentum, and low beta all earn returns CAPM can't explain. These are anomalies, and they're evidence against semi-strong efficiency (or evidence that CAPM is the wrong risk model).</li>
+      <li><strong>Multifactor models fix much of that</strong>, and turn anomalies into "factors" (SMB, HML, RMW, CMA, MOM/UMD, BAB, QMJ).</li>
+      <li><strong>Factors can be bought cheaply</strong> through smart beta ETFs (Topic 5): passive implementation, active-looking weights.</li>
+      <li><strong>So judge managers against factors</strong> (Topic 6). Don't pay for alpha that's really a factor tilt. Attribution tells you why returns happened; appraisal asks if it was skill.</li>
+      <li><strong>Even Buffett mostly loads on factors</strong> (Topic 4): value, quality, low beta, plus cheap leverage. His alpha goes insignificant once you control for BAB and QMJ.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>Alpha is model-dependent</h3>
+    <div class="tbl-scroll"><table class="t">
+      <tr><th>Case</th><th>CAPM alpha</th><th>After more factors</th><th>Lesson</th></tr>
+      <tr><td>XYZ Growth Fund (PS1)</td><td class="pos">Significant (t = 3.33)</td><td>Insignificant with FF3 (t = 1.6)</td><td>"Skill" was a small-cap tilt</td></tr>
+      <tr><td>Beta quintiles (class data)</td><td>+ for low β, − for high β</td><td>Mostly insignificant with Carhart</td><td>Factors explain the beta anomaly in this sample</td></tr>
+      <tr><td>Greg Service's manager</td><td>Beat benchmark by 2.07%</td><td>Selection = −0.05%</td><td>All from a value tilt</td></tr>
+      <tr><td>Fund XYZ (Quiz 6)</td><td class="pos">0.0100 (t = 3.92)</td><td class="pos">Carhart 0.0083 (t = 3.32)</td><td>Survives Carhart, so not consistent with the 4-factor model</td></tr>
+      <tr><td>Berkshire (Buffett's Alpha)</td><td class="pos">13.4% (t = 4.01)</td><td>5.4% (t = 1.55) with BAB + QMJ</td><td>Safe, quality, cheap stocks, levered</td></tr>
+    </table></div>
+  </div>
+  <div class="card"><h3>Rapid-fire definitions</h3>
+    <div class="grid2">
+      <div>
+        <p><strong>Alpha:</strong> abnormal return (vs. model-predicted).</p>
+        <p><strong>Excess return:</strong> return minus the risk-free rate.</p>
+        <p><strong>Beta:</strong> systematic risk; the CAPM's risk measure.</p>
+        <p><strong>SML:</strong> expected return vs. beta. Above it = underpriced.</p>
+        <p><strong>Zero-investment portfolio:</strong> equal long and short positions.</p>
+        <p><strong>Factor exposure:</strong> an asset's loading. <strong>Factor premium:</strong> reward per unit (= average factor return).</p>
+      </div>
+      <div>
+        <p><strong>SMB:</strong> long small, short big. <strong>HML:</strong> long value, short growth.</p>
+        <p><strong>RMW:</strong> robust minus weak profitability. <strong>CMA:</strong> conservative minus aggressive investment.</p>
+        <p><strong>MOM/UMD:</strong> long past winners, short past losers.</p>
+        <p><strong>BAB:</strong> long low-beta, short high-beta, scaled to beta-neutral.</p>
+        <p><strong>QMJ:</strong> long quality (profitable, growing, safe, high payout), short junk.</p>
+        <p><strong>Tracking error:</strong> std. dev. of residuals; denominator of the appraisal ratio.</p>
+      </div>
+    </div>
+  </div>
+</article>
+  </div>
+</div>
+</section>
+<!-- ===================== PRACTICE ===================== -->
+<section class="view" id="view-practice">
+  <div class="quiz-head">
+    <div><h2>Practice Problems</h2><p>Problem sets, worksheets, and practice problems from class, plus a few extra conceptual questions written for this guide (marked "Extra"). Answer, check, then open the full solution.</p></div>
+  </div>
+  <div class="toolbar" id="p-filter">
+    <button class="pill active" data-f="all">All</button>
+    <button class="pill" data-f="t1">Active vs. Passive</button>
+    <button class="pill" data-f="t2">Swensen</button>
+    <button class="pill" data-f="t3">Asset Pricing</button>
+    <button class="pill" data-f="t4">Buffett's Alpha</button>
+    <button class="pill" data-f="t5">Smart Beta</button>
+    <button class="pill" data-f="t6">Performance Eval</button>
+    <span style="flex:1"></span>
+    <button class="pill" data-k="calc">Calculations only</button>
+    <button class="pill" data-k="concept">Concepts only</button>
+  </div>
+  <div id="p-list"></div>
+</section>
+
+<!-- ===================== QUIZZES ===================== -->
+<section class="view" id="view-quizzes">
+  <div class="split">
+    <aside class="side" id="quiz-side"><div class="label">In-class assignments</div></aside>
+    <div id="quiz-main"></div>
+  </div>
+</section>
+
+<!-- ===================== FORMULAS ===================== -->
+<section class="view" id="view-formulas">
+  <div class="quiz-head">
+    <div><h2>Formula Sheet</h2><p>Cards A to I match the official FIN 403 final exam formula sheet. The last section covers formulas you'll need that are <strong>not</strong> on the sheet.</p></div>
+    <input class="search" id="fs-search" placeholder="Filter formulas (e.g. alpha, Sortino, BHB)">
+  </div>
+  <div class="fs-grid" id="fs-grid"></div>
+</section>
+</main>
+<script>
+/* ===================== PRACTICE DATA ===================== */
+const PRACTICE = [
+/* ---------- Topic 1 ---------- */
+{topic:'t1',kind:'concept',src:'Active/Passive slide 11',type:'mc',
+ q:`A market in which assets' market values are, on average, equal to or nearly equal to intrinsic values is best described as a market that is attractive for:`,
+ opts:['active investment.','passive investment.','both active and passive investment.'],ans:1,
+ sol:`<strong>Passive.</strong> If prices already equal intrinsic values there are no mispricings for an active manager to exploit, so the lower costs of passive win.`},
+{topic:'t1',kind:'concept',src:'Active/Passive slide 12',type:'mc',
+ q:`Suppose the future cash flows of an asset are accurately estimated. The asset trades in a market you believe is efficient based on most evidence, but your estimate of its intrinsic value exceeds its market value by a moderate amount. The most likely conclusion is that you have:`,
+ opts:[`overestimated the asset's risk.`,`underestimated the asset's risk.`,`identified a market inefficiency.`],ans:1,
+ sol:`<strong>Underestimated risk.</strong> With cash flows right, the only other input is the discount rate. Too low a risk estimate → too low a discount rate → value too high. In a market you believe is efficient, suspect your model first.`},
+{topic:'t1',kind:'concept',src:'Active/Passive slide 13',type:'open',
+ q:`Write down the three forms of market efficiency and describe what type of information is reflected in each.`,
+ sol:`<ul><li><strong>Weak form:</strong> prices reflect all past market data (prices, trading volume). Technical analysis can't earn abnormal returns.</li><li><strong>Semi-strong form:</strong> prices reflect past market data plus all publicly available information (financial statements, earnings announcements, news). Neither technical nor fundamental analysis on public info earns abnormal returns.</li><li><strong>Strong form:</strong> prices reflect all public and private (insider) information. Nobody earns abnormal returns consistently.</li></ul>`},
+{topic:'t1',kind:'concept',src:'Active/Passive slide 14',type:'open',
+ q:`If you find out that a company's earnings are much higher than expected, can you profit by trading on this information? Why or why not?`,
+ sol:`If the earnings are already public and the market is semi-strong efficient, <strong>no</strong>: the price adjusts almost instantly, so the news is priced in before you can trade. You could only profit if you learned it before it was public, which requires the market to <em>not</em> be strong-form efficient (and is likely illegal insider trading).`},
+{topic:'t1',kind:'concept',src:'Extra',type:'mc',
+ q:`Researchers find that a strategy of buying stocks after a 3-day losing streak and selling after a 3-day winning streak earns significant abnormal returns after costs. This is evidence against:`,
+ opts:['only strong-form efficiency','weak-form efficiency (and therefore semi-strong and strong too)','only semi-strong-form efficiency'],ans:1,keep:true,
+ sol:`The strategy only uses <strong>past prices</strong>, so if it works the market isn't even weak-form efficient. Because the forms nest, a market that fails weak form also fails semi-strong and strong.`},
+{topic:'t1',kind:'concept',src:'Extra',type:'mc',
+ q:`An investor believes the market is weak-form efficient but not semi-strong efficient. Which approach is consistent with that belief?`,
+ opts:['Technical analysis using moving averages','Fundamental analysis of financial statements','Trading on insider information only'],ans:1,
+ sol:`Weak-form efficiency rules out profits from past prices (technical analysis). If the market is not semi-strong efficient, public information like financial statements isn't fully priced, so <strong>fundamental analysis</strong> can add value.`},
+
+/* ---------- Topic 2 ---------- */
+{topic:'t2',kind:'concept',src:'Extra',type:'mc',
+ q:`Yale's investment office has a long-term target of 15% in foreign equity. After a strong run in U.S. stocks, the office temporarily holds 20% foreign because it thinks foreign stocks are relatively cheap. In Swensen's framework, the 5-point deviation is:`,
+ opts:['asset allocation','market timing','security selection'],ans:1,
+ sol:`The <strong>15% target is asset allocation</strong>. The short-term deviation from it, based on a valuation view, is <strong>market timing</strong>. Swensen would prefer to rebalance back to 15%.`},
+{topic:'t2',kind:'concept',src:'Extra',type:'mc',
+ q:`Why does Swensen say asset allocation can explain more than 100% of an investor's returns?`,
+ opts:['Because asset allocation decisions are always profitable','Because market timing and security selection are negative-sum after costs, so on average they subtract from returns','Because Ibbotson measured it that way'],ans:1,
+ sol:`Security selection is zero-sum before costs (beating the market requires someone else to lag it) and negative-sum after fees, commissions, and market impact. Market timing tends to be negative too (investors buy high, sell low). So the policy allocation's return is more than the total actually earned.`},
+{topic:'t2',kind:'concept',src:'Extra',type:'open',
+ q:`How does Swensen use the dispersion of manager returns to assess market efficiency? Rank bonds, large-cap stocks, foreign stocks, hedge funds, real estate, LBOs, and venture capital from most to least efficient.`,
+ sol:`He compares top-quartile vs. bottom-quartile 10-year manager returns in each asset class. In an efficient market managers cluster near the index (small spread); in an inefficient market skill or access matters and the spread is huge.<br><br><strong>Most → least efficient:</strong> bonds (~0.5%) → large-cap U.S. stocks (~2%) → foreign stocks (~4%) → hedge funds/absolute return (~7%) → real estate (~9%) → leveraged buyouts (~14%) → venture capital (~43%).<br><br>Implication: index the efficient markets, and focus effort on picking top managers in the inefficient ones.`},
+{topic:'t2',kind:'concept',src:'Extra',type:'mc',
+ q:`According to Swensen, what should most individual investors do?`,
+ opts:['Pick individual stocks in inefficient markets','Hold a sensible, diversified asset allocation using low-cost index funds','Hire active managers in bonds and large-cap stocks'],ans:1,
+ sol:`Individuals usually lack the resources to find top active managers, and they pay taxes. Swensen recommends a diversified allocation implemented with <strong>low-cost index funds</strong>.`},
+
+/* ---------- Topic 3 ---------- */
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #1',type:'mc',q:`The measure of risk used in the capital asset pricing model is:`,opts:['specific risk','the standard deviation of returns','beta'],ans:2,
+ sol:`<strong>Beta.</strong> Only systematic risk is priced, because specific risk can be diversified away.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #2',type:'mc',q:`A stock has a beta of 1.3. The systematic risk of this stock is ______ the stock market as a whole.`,opts:['higher than','lower than','indeterminable compared to'],ans:0,keep:true,
+ sol:`Beta above 1 means more systematic risk than the market (whose beta is 1).`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #3',type:'mc',q:`A stock's alpha measures the stock's:`,opts:['expected return','abnormal return','excess return'],ans:1,
+ sol:`<strong>Abnormal return</strong>: the return beyond what the model (CAPM) predicts for its risk. Excess return is just return minus r<sub>f</sub>.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #4',type:'mc',q:`Which of the following variables do Fama and French claim do a better job explaining stock returns than beta?<br>I. Book-to-market ratio &nbsp; II. Unexpected change in industrial production &nbsp; III. Firm size`,opts:['I only','I and II only','I and III only'],ans:2,keep:true,
+ sol:`<strong>I and III.</strong> Book-to-market (value, HML) and firm size (SMB). Industrial production is a macro factor, not part of Fama-French.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #5',type:'mc',q:`According to the CAPM, the risk premium an investor expects to receive on any stock or portfolio is:`,opts:['inversely related to the risk aversion of the particular investor','directly related to the beta of the stock','inversely related to the alpha of the stock'],ans:1,
+ sol:`E(r<sub>i</sub>) − r<sub>f</sub> = β<sub>i</sub>[E(r<sub>m</sub>) − r<sub>f</sub>], so the premium is <strong>directly proportional to beta</strong>.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #6',type:'mc',q:`Building a zero-investment portfolio will always involve:`,opts:['only short positions','only long positions','equal investments in a short and a long position'],ans:2,
+ sol:`The short proceeds fund the long side, so net investment is zero. This is how long-short anomaly and factor portfolios (SMB, HML, BAB) are built.`},
+{topic:'t3',kind:'calc',src:'APM Problem Set 2 #7',type:'mc',q:`The expected return on the market portfolio is 15%. The risk-free rate is 8%. The expected return on SDA Corp. common stock is 16%. Its beta is 1.25. Within the context of the CAPM:`,opts:['SDA Corp. stock is underpriced','SDA Corp. stock\'s alpha is −0.75%','SDA Corp. stock\'s alpha is 0.75%'],ans:1,
+ sol:`Required return = 8% + 1.25 × (15% − 8%) = <strong>16.75%</strong>.<br>α = 16% − 16.75% = <strong>−0.75%</strong>. Negative alpha means the stock plots below the SML and is <em>overpriced</em>, not underpriced.`},
+{topic:'t3',kind:'calc',src:'APM Problem Set 2 #8',type:'num',q:`A two-factor model on a stock provides a risk premium for market risk of 12%, a risk premium for silver commodity price exposure of 3.5%, and a risk-free rate of 4%. Both betas equal 1. What is the expected return on the stock?`,
+ fields:[{label:'E(r)',ans:19.5,tol:0.05,unit:'%'}],
+ sol:`E(r) = r<sub>f</sub> + β<sub>M</sub>λ<sub>M</sub> + β<sub>S</sub>λ<sub>S</sub> = 4 + 1(12) + 1(3.5) = <strong>19.5%</strong>.`},
+{topic:'t3',kind:'calc',src:'APM Problem Set 2 #9',type:'num',q:`A two-factor model on a stock provides a market risk premium of 9%, an interest rate risk premium of −1.3%, and a risk-free rate of 3.5%. Both betas equal 1. What is the expected return?`,
+ fields:[{label:'E(r)',ans:11.2,tol:0.05,unit:'%'}],
+ sol:`E(r) = 3.5 + 1(9) + 1(−1.3) = <strong>11.2%</strong>. A negative factor premium lowers expected return.`},
+{topic:'t3',kind:'calc',src:'APM Problem Set 2 #10',type:'num',q:`You consider buying a share of stock at $25. It's expected to pay a $1.50 dividend next year, and you expect to sell it in one year for $28. The stock's beta is 1.1, r<sub>f</sub> = 6%, and E(r<sub>m</sub>) = 16%. What is the stock's abnormal return (alpha)?`,
+ fields:[{label:'Expected return',ans:18,tol:0.05,unit:'%'},{label:'CAPM required return',ans:17,tol:0.05,unit:'%'},{label:'Alpha',ans:1,tol:0.05,unit:'%'}],
+ sol:`Expected return = (P<sub>1</sub> − P<sub>0</sub> + D<sub>1</sub>) / P<sub>0</sub> = (28 − 25 + 1.50) / 25 = <strong>18%</strong>.<br>CAPM: 6% + 1.1 × (16% − 6%) = <strong>17%</strong>.<br>α = 18% − 17% = <strong>+1%</strong> (plots above the SML, underpriced).`},
+{topic:'t3',kind:'calc',src:'APM Problem Set 2 #11',type:'num',
+ q:`The SML in the graph passes through 5% at β = 0, 10% at β = 1, and 15% at β = 2. What is the alpha of a portfolio with a beta of 1.5 and an actual return of 15%?<div class="chart" data-chart="ps2sml"></div>`,
+ fields:[{label:'Required return',ans:12.5,tol:0.05,unit:'%'},{label:'Alpha',ans:2.5,tol:0.05,unit:'%'}],
+ sol:`From the graph, r<sub>f</sub> = 5% and the market return (β = 1) is 10%, so the market risk premium is 5%.<br>Required = 5% + 1.5 × 5% = <strong>12.5%</strong>.<br>α = 15% − 12.5% = <strong>2.5%</strong>.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #12',type:'mc',ctx:'bab',q:`Using the beta-sorted portfolio table (Frazzini and Pedersen 2014), which statement is correct?`,
+ opts:['The performance of beta-sorted portfolios is consistent with CAPM.','The performance of beta-sorted portfolios is not consistent with the five-factor model.','The five-factor model does not represent an improvement over the CAPM.'],ans:1,
+ sol:`Five-factor alphas are still positive and significant for P1 to P6 (e.g., P1 = 0.37, t = 4.54) and the BAB alpha is 0.55 (t = 4.09). So even five factors can't fully explain it: <strong>not consistent with the five-factor model</strong>. It's clearly not consistent with CAPM either (CAPM alphas fall from 0.52 to −0.10). The five-factor model is still an improvement since alphas shrink.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #13',type:'mc',ctx:'bab',q:`Hedge funds often take long and short positions. If you were a hedge fund manager, which portfolio is more attractive on a stand-alone basis?`,opts:['BAB','P10','P1'],ans:0,keep:true,
+ sol:`<strong>BAB</strong> has the highest Sharpe ratio (0.78) and a large, significant alpha. It requires shorting and leverage, which hedge funds can do.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #14',type:'mc',ctx:'bab',q:`Mutual funds are limited in their use of short positions and leverage. If you were a mutual fund manager, which portfolio is more attractive on a stand-alone basis?`,opts:['BAB','P10','P1'],ans:2,keep:true,
+ sol:`Without shorting, BAB is off the table. <strong>P1</strong> (low beta) has the highest Sharpe among long-only portfolios (0.70 vs. 0.28 for P10) and significant alphas.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 2 #15',type:'mc',ctx:'bab',q:`Which one of the following statements is NOT correct?`,
+ opts:['The average returns of the different beta portfolios are similar, implying a relatively flat capital allocation line.','The average returns of the different beta portfolios are similar, implying a relatively flat security market line.','The alphas decline almost monotonically from the low-beta to high-beta portfolios.'],ans:0,keep:true,
+ sol:`Average return vs. <strong>beta</strong> is the <strong>SML</strong>, not the CAL. The CAL plots return against total standard deviation for risky + risk-free combinations. B and C are both true.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #1',type:'open',ctx:'ps1capm',q:`Based on the CAPM regression output, is the XYZ Growth Fund's alpha statistically significant at the 5% level? Justify with the test statistic and p-value.`,
+ sol:`<strong>Yes.</strong> t = 0.002 / 0.0006 = 3.33 &gt; 1.96, and p = 0.001 &lt; 0.05. Reject H<sub>0</sub>: α = 0.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #2',type:'open',ctx:'ps1capm',q:`Interpret the economic meaning of the fund's alpha in the context of the CAPM.`,
+ sol:`α = 0.002 per month (monthly data) means the fund earned about <strong>0.2% a month (≈ 2.4% a year) more than CAPM predicts</strong> given its beta of 1.15. Under CAPM it looks like the manager added value and the fund plots above the SML.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #3',type:'open',ctx:'ps1ff',q:`Based on the Fama-French 3-factor output, is the alpha statistically significant at 5%?`,
+ sol:`<strong>No.</strong> t = 1.6 &lt; 1.96 and p = 0.115 &gt; 0.05. Fail to reject α = 0.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #4',type:'open',ctx:'ps1ff',q:`Explain why alpha is significant in the CAPM but not in the Fama-French 3-factor model. What does this tell you about the sources of the fund's returns?`,
+ sol:`CAPM only controls for market risk, so returns from other systematic exposures get dumped into alpha. FF3 adds SMB and HML. The fund has a big, significant SMB loading (0.4, t = 5), so a chunk of its "alpha" was really the <strong>size premium</strong>. The fund's returns came mostly from <strong>factor exposures</strong> (market + small-cap tilt), not stock-picking skill.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #5',type:'open',ctx:'ps1ff',q:`Interpret the SMB and HML coefficients. What do they say about the fund's style?`,
+ sol:`<strong>SMB = 0.4 (significant):</strong> tilts toward small-cap stocks.<br><strong>HML = −0.3 (significant):</strong> tilts toward growth (low book-to-market) stocks.<br>Style: <strong>small-cap growth</strong>, consistent with the "Growth Fund" name.`},
+{topic:'t3',kind:'concept',src:'APM Problem Set 1 #6',type:'open',ctx:'ps1ff',q:`What does the change in alpha significance between the models imply for assessing the manager?`,
+ sol:`The manager's apparent skill disappears once common factors are controlled for. Investors could get similar returns cheaply with a small-cap growth index fund, so the manager <strong>shouldn't be paid active fees</strong> for this performance. Always evaluate managers against an appropriate multifactor benchmark, not just CAPM.`},
+{topic:'t3',kind:'calc',src:'Return decomposition example',type:'num',ctx:'decomp',q:`Greg Service's manager: portfolio return 11.2330%, benchmark 9.1589%. Using the Carhart table, compute (1) active return, (2) return from factor tilts, (3) return from security selection.`,
+ fields:[{label:'Active return',ans:2.0741,tol:0.005,unit:'%'},{label:'Factor tilts',ans:2.1241,tol:0.005,unit:'%'},{label:'Security selection',ans:-0.05,tol:0.005,unit:'%'}],
+ sol:`(1) Active = 11.2330 − 9.1589 = <strong>2.0741%</strong>.<br>(2) Factor tilts = Σ (difference × factor return) = −0.2760 + 0.1675 + 2.0400 + 0.1926 = <strong>2.1241%</strong>.<br>(3) Selection = 2.0741 − 2.1241 = <strong>−0.0500%</strong>.`},
+{topic:'t3',kind:'concept',src:'Return decomposition example',type:'open',ctx:'decomp',q:`(4) Evaluate the sources of the manager's active return. (5) What is his actual investment style? (6) What concerns might Service raise?`,
+ sol:`(4) Factor tilts explain <strong>102.4%</strong> of active return; security selection was −2.4%. The HML tilt alone contributed 98.4%. The small MKT underweight hurt (−13.3%); SMB and MOM helped a little.<br>(5) He's not a stock picker. With HML = 0.40 vs. a benchmark of 0 and SMB more negative than the large-cap benchmark, he's a <strong>large-cap value</strong> manager.<br>(6) His self-description doesn't match what he does; there may be <strong>style drift</strong> away from the mandate; his outperformance depends on value doing well; and the client could buy a value tilt far more cheaply than paying active fees for it.`},
+{topic:'t3',kind:'concept',src:'Extra',type:'mc',q:`A portfolio's regression on the Carhart model shows: α = 0.01% (t = 0.3), β = 1.02, s = 0.65, h = 0.48, u = −0.02. Which best describes it?`,
+ opts:['Large-cap growth with significant skill','Small-cap value with no evidence of skill','Small-cap growth momentum strategy'],ans:1,
+ sol:`Positive s → small-cap. Positive h → value. u ≈ 0 → no momentum tilt. Alpha is tiny and insignificant (t = 0.3) → <strong>no evidence of skill</strong>.`},
+
+/* ---------- Topic 4 ---------- */
+{topic:'t4',kind:'concept',src:'Buffett study guide 1.1',type:'open',q:`What is the central puzzle the paper tries to explain?`,
+ sol:`Buffett's alpha can't be explained by the standard academic factors (market, size, value, momentum), so his success looked like either a mystery or luck. The paper asks whether newer factors (betting against beta, quality minus junk) plus leverage can explain it. They can, mostly.`},
+{topic:'t4',kind:'calc',src:'Buffett study guide 2.1',type:'num',q:`Berkshire's average annual excess return (1976 to 2017) was 18.6% with volatility of 23.5%. The market's excess return was 7.5% with volatility of 15.3%. Compute both Sharpe ratios.`,
+ fields:[{label:'Berkshire Sharpe',ans:0.79,tol:0.01},{label:'Market Sharpe',ans:0.49,tol:0.01}],
+ sol:`Berkshire: 18.6 / 23.5 = <strong>0.79</strong>. Market: 7.5 / 15.3 = <strong>0.49</strong>. About 1.6x the market's. Berkshire also had beta 0.69 and an information ratio of 0.64.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 2.2',type:'open',q:`What do Table 1 and Figures 1 to 2 show about Berkshire's standing among U.S. stocks and mutual funds?`,
+ sol:`Berkshire is in the top 3% of all mutual funds and top 7% of all stocks by Sharpe ratio. Among stocks and funds with at least a 40-year history, it has the <strong>highest</strong> Sharpe ratio (0.79) and information ratio (0.64) of all. Figures 1 and 2 show Berkshire's IR far out in the right tail of both distributions.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 2.3',type:'open',q:`Why consider the Sharpe ratio and information ratio, not just average return?`,
+ sol:`Average return ignores risk: you can boost it with leverage or high beta. Sharpe adjusts for total volatility, and IR measures alpha per unit of idiosyncratic risk after removing market exposure. Also, the highest Sharpe ratios in the full sample come from short-lived stocks and funds that got lucky, so long histories matter.`},
+{topic:'t4',kind:'calc',src:'Buffett study guide 3.1',type:'num',q:`The market's average excess return is 7.5%. If you applied Buffett's average leverage of 1.7 to 1 to the market, what excess return would you get? (Compare to Berkshire's 18.6%.)`,
+ fields:[{label:'Levered market excess return',ans:12.75,tol:0.1,unit:'%'}],
+ sol:`1.7 × 7.5% ≈ <strong>12.7%</strong>, well short of 18.6%. Leverage magnifies returns, but it <strong>can't alone explain</strong> Buffett's outperformance. It would also produce a higher beta than Buffett actually has. The rest comes from what he buys.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 3.1',type:'open',q:`How does leverage contribute to Buffett's returns, and what makes his leverage special?`,
+ sol:`Average leverage is about 1.7 to 1, which magnifies the returns on his assets. It's special because it's <strong>cheap and stable</strong>: insurance float (about 35% of liabilities) cost only about 1.72% a year, roughly 3 points below T-bills; deferred taxes act like an interest-free loan; Berkshire's debt was AAA-rated (1989 to 2009); and selling derivatives (index puts, credit default contracts) brought in premiums with few collateral requirements.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 4.1 to 4.3',type:'open',q:`How did the authors separate public and private holdings? What's the split over time, and which part has the higher Sharpe ratio?`,
+ sol:`Public holdings come from quarterly <strong>13F filings</strong>, built into a mimicking portfolio. Private holdings are backed out as a residual: Private = Total assets − Public − Cash.<br>On average about <strong>65% private, 35% public</strong> (1980 to 2017); private grew from under 20% in the early 1980s to over 78% in 2017.<br>The <strong>public stocks</strong> have the higher Sharpe ratio (0.74 vs. 0.45), suggesting his skill is mostly <strong>stock selection</strong>, not CEO ability.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 5.1 to 5.2',type:'open',q:`Which factors are in Table 4's regressions? What do Buffett's negative SMB and positive HML loadings imply?`,
+ sol:`MKT, SMB, HML, UMD (momentum), BAB, and QMJ. Negative SMB → he buys <strong>large-cap</strong> stocks. Positive HML → he buys <strong>value</strong> (cheap, high book-to-market) stocks. His UMD loading is insignificant, so he doesn't chase momentum.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 5.3 to 5.5',type:'open',q:`What are BAB and QMJ, and what happens to Buffett's alpha when they're added?`,
+ sol:`<strong>BAB</strong> = long low-beta stocks, short high-beta stocks, both scaled to be beta-neutral; a positive loading means he buys <strong>safe</strong> stocks. <strong>QMJ</strong> = long high-quality (profitable, growing, safe, high payout), short junk; a positive loading means he buys <strong>quality</strong>.<br>Adding them makes Berkshire's alpha statistically insignificant (13.4% CAPM → 5.4%, t = 1.55), and the public portfolio's alpha falls to just 0.3%. So Buffett's edge is <strong>leveraging cheap, safe, high-quality stocks</strong>.`},
+{topic:'t4',kind:'concept',src:'Buffett study guide 6.1',type:'open',q:`How closely does the systematic Buffett-style portfolio track Berkshire?`,
+ sol:`It performs comparably to Berkshire and matches his public stock portfolio especially closely (correlation about 73%, explaining about 53% of its variance). Caveats: no transaction costs, and it benefits from hindsight.`},
+
+/* ---------- Topic 5 ---------- */
+{topic:'t5',kind:'concept',src:'Additional practice #1',type:'mc',q:`Which of the following statements is NOT correct?`,
+ opts:['Momentum strategies typically buy recent winners and sell recent losers based on their past returns.','Momentum strategies are based on firms\' profitability and take long positions in high-profitability firms.','Momentum assumes that trends in past returns may persist in the short term.'],ans:1,keep:true,
+ sol:`Momentum is based on <strong>past returns</strong>, not profitability. Long high-profitability firms describes RMW / quality.`},
+{topic:'t5',kind:'concept',src:'Additional practice #2',type:'mc',q:`Tokra Capital ranks securities on two metrics: P/E and 12-month increase in stock price. It maximizes exposure to the most attractive securities using a total scoring approach, limits single-security concentration below 2%, sector deviations below 3%, active risk below 4%, and annual turnover below 40%, while keeping market beta close to 1. The fund holds about 400 of 2,000+ securities. Which statement is correct?`,
+ opts:['This fund manager follows a fundamental approach.','This fund manager follows a factor-based hedged portfolio approach.','This fund manager follows a long-only multi-factor approach.'],ans:2,keep:true,
+ sol:`It's rules-based factor scoring (value via P/E, momentum via 12-month return), not discretionary fundamental analysis. Beta ≈ 1 and no short positions mean it's not hedged. So: <strong>long-only multi-factor</strong>.`},
+{topic:'t5',kind:'concept',src:'Additional practice #7',type:'mc',q:`Why might small-cap stocks earn higher average returns than large-cap stocks?`,
+ opts:['They are less risky and more liquid.','They are riskier and often underfollowed by investment banks and analysts, leading to a risk premium.','They pay higher dividends than large-cap stocks.'],ans:1,
+ sol:`From the case: small firms are less liquid and have more information uncertainty (fewer analysts, more volatile fundamentals), so investors demand a premium.`},
+{topic:'t5',kind:'concept',src:'Additional practice #8',type:'mc',q:`What is a possible economic explanation for the value premium?`,
+ opts:['Value stocks are less profitable and are relatively distressed, so these firms are riskier.','Value stocks have higher expected growth rates, so these firms are less risky.','Value stocks have high returns on capital with sustained profitability, so these firms are less risky.'],ans:0,
+ sol:`Fama-French's argument in the case. Option C describes <strong>growth</strong> stocks (low B/M), which are less risky and earn less.`},
+{topic:'t5',kind:'concept',src:'Additional practice #9',type:'mc',q:`What is the main difference between a traditional market-cap-weighted ETF and a smart beta ETF?`,
+ opts:['Smart beta ETFs exclude large-cap stocks entirely.','Smart beta ETFs use alternative weighting based on firm characteristics like value or momentum.','Smart beta ETFs are actively managed by stock pickers.'],ans:1,
+ sol:`Smart beta = rules-based weights on characteristics instead of market cap. It's still passive in implementation (no stock picker).`},
+{topic:'t5',kind:'calc',src:'Extra',type:'num',q:`Firm X has total assets of $800M and total liabilities of $500M. It has 20M shares outstanding trading at $30. What is its book-to-market ratio?`,
+ fields:[{label:'B/M',ans:0.5,tol:0.005}],
+ sol:`Book equity = 800 − 500 = $300M. Market cap = 20M × $30 = $600M. B/M = 300 / 600 = <strong>0.50</strong>. (Price-to-book is the inverse, 2.0.)`},
+{topic:'t5',kind:'calc',src:'Extra',type:'num',q:`A fundamental index weights three stocks by book value: A = $60B, B = $30B, C = $10B. What is stock A's weight?`,
+ fields:[{label:'Weight of A',ans:60,tol:0.1,unit:'%'}],
+ sol:`w<sub>A</sub> = 60 / (60 + 30 + 10) = <strong>60%</strong>. Market cap plays no role.`},
+{topic:'t5',kind:'calc',src:'Extra',type:'num',q:`A stock's forward P/E is 10. The sample mean P/E is 18 with a standard deviation of 4. What is its P/E z-score? (MSCI's value index treats a low P/E as attractive, so it would flip the sign.)`,
+ fields:[{label:'z-score',ans:-2,tol:0.01}],
+ sol:`z = (10 − 18) / 4 = <strong>−2.0</strong>: two standard deviations cheaper than average.`},
+
+/* ---------- Topic 6 ---------- */
+{topic:'t6',kind:'calc',src:'Performance Evaluation slide 13',type:'num',ctx:'bhb1',q:`Three-sector portfolio (slide 13). Did the manager outperform, and by how much? Decompose into allocation, selection, and interaction.`,
+ fields:[{label:'Active return',ans:1.9,tol:0.02,unit:'%'},{label:'Allocation',ans:-1.4,tol:0.02,unit:'%'},{label:'Selection',ans:3.2,tol:0.02,unit:'%'},{label:'Interaction',ans:0.1,tol:0.02,unit:'%'}],
+ sol:`R<sub>P</sub> = 10.1%, R<sub>B</sub> = 8.2% → outperformed by <strong>1.9%</strong>.<br><table class="t"><tr><th>Sector</th><th class="n">A = (w<sub>P</sub>−w<sub>B</sub>)R<sub>B</sub></th><th class="n">S = w<sub>B</sub>(R<sub>P</sub>−R<sub>B</sub>)</th><th class="n">I = (w<sub>P</sub>−w<sub>B</sub>)(R<sub>P</sub>−R<sub>B</sub>)</th></tr><tr><td>Energy</td><td class="n">0 × 10 = 0</td><td class="n">.5 × 8 = 4.0</td><td class="n">0</td></tr><tr><td>Health care</td><td class="n">.1 × −2 = −0.2</td><td class="n">.2 × −1 = −0.2</td><td class="n">.1 × −1 = −0.1</td></tr><tr><td>Financials</td><td class="n">−.1 × 12 = −1.2</td><td class="n">.3 × −2 = −0.6</td><td class="n">−.1 × −2 = 0.2</td></tr><tr class="tot"><td>Total</td><td class="n">−1.4</td><td class="n">3.2</td><td class="n">0.1</td></tr></table>Check: −1.4 + 3.2 + 0.1 = 1.9 ✓`},
+{topic:'t6',kind:'concept',src:'BHB example #1',type:'mc',ctx:'bhbres',q:`Why is the contribution to selection for EMEA negative?`,
+ opts:['The total benchmark return is less than the total portfolio return.','The manager selected securities in EMEA that underperformed the benchmark.','The manager underweighted an outperforming sector.'],ans:1,
+ sol:`Selection = w<sub>B</sub>(R<sub>P</sub> − R<sub>B</sub>) = 0.40 × (0.70 − 1.50) = −0.32%. The manager's EMEA stocks returned less than the EMEA benchmark.`},
+{topic:'t6',kind:'concept',src:'BHB example #2',type:'mc',ctx:'bhbres',q:`Why is the contribution to allocation for APAC equal to +5 bps?`,
+ opts:['The benchmark weight and the portfolio weight are equal.','The manager has an overweight position in an overperforming region.','The manager has an underweight position in an underperforming region.'],ans:2,
+ sol:`Allocation = (0.20 − 0.30) × (−0.50%) = +0.05%. Underweight (−10%) × negative benchmark return = positive.`},
+{topic:'t6',kind:'concept',src:'BHB example #3',type:'mc',ctx:'bhbres',q:`Which conclusion from the attribution is most correct?`,
+ opts:['The manager\'s security selection decisions were better in the Americas than in APAC.','The manager\'s security selection decisions were better in EMEA than in APAC.','The manager\'s allocation decisions were better in APAC than in EMEA.'],ans:0,keep:true,
+ sol:`Selection: Americas +0.48% vs. APAC −0.30% vs. EMEA −0.32%. Americas was best. (Allocation was better in EMEA, +0.15% vs. +0.05%.)`},
+{topic:'t6',kind:'concept',src:'BHB example #4',type:'mc',ctx:'bhbres',q:`Which conclusion is most correct?`,
+ opts:['Overall, the manager made better allocation decisions than selection decisions.','Overall, the manager made better selection decisions than allocation decisions.','Contribution from interaction was most noticeable in the Americas.'],ans:0,keep:true,
+ sol:`Total allocation +0.20% vs. total selection −0.14%. Interaction in the Americas was 0 (weights equal), so C is wrong.`},
+{topic:'t6',kind:'calc',src:'Performance Evaluation slide 11',type:'num',ctx:'ab',q:`Compute the Sharpe ratio, Treynor ratio, and appraisal ratio for Fund A and Fund B (monthly %, r̄<sub>f</sub> = 0.004). Which manager performed best?`,
+ fields:[{label:'Sharpe A',ans:0.2155,tol:0.002},{label:'Sharpe B',ans:0.2009,tol:0.002},{label:'Treynor A',ans:0.9065,tol:0.003},{label:'Treynor B',ans:0.8298,tol:0.003},{label:'Appraisal A',ans:0.1459,tol:0.002},{label:'Appraisal B',ans:0.1115,tol:0.002}],
+ sol:`Sharpe A = (0.838 − 0.004)/3.870 = <strong>0.2155</strong>; B = 0.858/4.270 = <strong>0.2009</strong>.<br>Treynor A = 0.834/0.920 = <strong>0.9065</strong>; B = 0.858/1.034 = <strong>0.8298</strong>.<br>Jensen's α (given): A = 0.164, B = 0.106.<br>Appraisal A = 0.164/1.124 = <strong>0.1459</strong>; B = 0.106/0.951 = <strong>0.1115</strong>.<br><strong>Fund A</strong> wins on every measure, even though B had the higher raw return. Market Sharpe = 0.728/4.032 = 0.1806, so both beat the market.`},
+{topic:'t6',kind:'calc',src:'Additional practice #3',type:'mc',q:`Portfolio B delivered 10.0% annual returns on average over 60 months. Its standard deviation was 14.0% and its target semi-standard deviation was 8.0%. With a target return of 3.0%, the Sortino ratio is closest to:`,opts:['0.66','0.77','0.88'],ans:2,keep:true,
+ sol:`Sortino = (10 − 3) / 8 = <strong>0.875 ≈ 0.88</strong>. Use downside deviation (8%), not total SD (14%). Using 14% would give 0.50, which isn't even an option.`},
+{topic:'t6',kind:'concept',src:'Additional practice #4',type:'mc',q:`Why might a practitioner use the Sortino ratio rather than the Sharpe ratio?`,opts:['He is measuring option writing.','The return distributions are not symmetrical.','All of the above'],ans:2,keep:true,
+ sol:`Option writing produces skewed (asymmetric) payoffs, which is exactly when Sortino beats Sharpe. Both reasons apply.`},
+{topic:'t6',kind:'calc',src:'Additional practice #5',type:'mc',q:`Portfolio Y: average annualized return 9.0%, SD 20.0%, beta 1.40, residual SD 10.82%. Market index: 8.0% return, SD 12.0%. Risk-free rate 3.0%. The appraisal ratio is closest to:`,opts:['−0.8492','−0.0924','−0.0481'],ans:1,keep:true,
+ sol:`α = 9.0 − [3.0 + 1.40 × (8.0 − 3.0)] = 9.0 − 10.0 = −1.0%.<br>Appraisal ratio = −1.0 / 10.82 = <strong>−0.0924</strong>.`},
+{topic:'t6',kind:'calc',src:'Additional practice #6',type:'mc',q:`Assume a target return of 3.0%. Annual returns over four years were 6.0%, −3.0%, 7.0%, and 1.0%. The target semi-standard deviation is closest to:`,opts:['1.33%','3.16%','4.65%'],ans:1,keep:true,
+ sol:`min(r − 3, 0): 0, −6, 0, −2. Squares: 0, 36, 0, 4 → sum = 40.<br>σ<sub>D</sub> = √(40 / 4) = √10 = <strong>3.16%</strong>. Divide by all 4 years, not just the 2 bad ones (that gives 4.47%).`},
+{topic:'t6',kind:'calc',src:'sortino.xlsx (class example)',type:'num',q:`MAR = 4%. Ten annual returns: 6%, 8%, −1%, 18%, 12%, 3%, −4%, 5%, 2%, 11%. Compute the target semi-standard deviation and the Sortino ratio.`,
+ fields:[{label:'σ_D',ans:3.066,tol:0.01,unit:'%'},{label:'Sortino',ans:0.652,tol:0.005}],
+ sol:`Shortfalls below 4%: −1% → −5; 3% → −1; −4% → −8; 2% → −2 (others 0).<br>Squares (decimal): 0.0025 + 0.0001 + 0.0064 + 0.0004 = 0.0094.<br>σ<sub>D</sub> = √(0.0094 / 10) = <strong>3.07%</strong>.<br>Average return = 6%. Sortino = (6 − 4) / 3.066 = <strong>0.65</strong>.`},
+{topic:'t6',kind:'concept',src:'Extra',type:'mc',q:`A fund has a beta of −0.3 and a positive excess return. Which measure should you avoid?`,opts:['Sharpe ratio','Treynor ratio','Appraisal ratio'],ans:1,
+ sol:`Treynor divides by beta. With negative beta, a positive excess return gives a negative Treynor (and a negative excess return would look good), so it's meaningless. The slides say not to use it for negative-beta portfolios.`},
+{topic:'t6',kind:'concept',src:'Extra',type:'mc',q:`An investor holds one fund as her entire portfolio. Which measure is most appropriate for judging it?`,opts:['Treynor ratio','Sharpe ratio','Jensen\'s alpha'],ans:1,
+ sol:`If it's her whole portfolio, she bears all of its risk, systematic and idiosyncratic, so use <strong>total</strong> risk: the Sharpe ratio. Treynor is for one piece of a diversified portfolio.`}
+];
+
+/* ===================== CONTEXT BLOCKS (shared tables) ===================== */
+const CTX = {
+ bab:`<div class="ctx"><div class="h">Beta-sorted portfolios, 1926 to 2012 (Frazzini and Pedersen, 2014). Monthly %, t-stats in parentheses.</div><div class="tbl-scroll"><table class="t" style="font-size:12.5px">
+ <tr><th>Portfolio</th><th class="n">P1 (low β)</th><th class="n">P2</th><th class="n">P3</th><th class="n">P4</th><th class="n">P5</th><th class="n">P6</th><th class="n">P7</th><th class="n">P8</th><th class="n">P9</th><th class="n">P10 (high β)</th><th class="n">BAB</th></tr>
+ <tr><td>Excess return</td><td class="n">0.91 (6.37)</td><td class="n">0.98</td><td class="n">1.00</td><td class="n">1.03</td><td class="n">1.05</td><td class="n">1.10</td><td class="n">1.05</td><td class="n">1.08</td><td class="n">1.06</td><td class="n">0.97 (2.55)</td><td class="n">0.70 (7.12)</td></tr>
+ <tr><td>CAPM α</td><td class="n">0.52 (6.30)</td><td class="n">0.48</td><td class="n">0.42</td><td class="n">0.39</td><td class="n">0.34</td><td class="n">0.34</td><td class="n">0.22</td><td class="n">0.21</td><td class="n">0.10</td><td class="n">−0.10 (−0.48)</td><td class="n">0.73 (7.44)</td></tr>
+ <tr><td>3-factor α</td><td class="n">0.40 (6.25)</td><td class="n">0.35</td><td class="n">0.26</td><td class="n">0.21</td><td class="n">0.13</td><td class="n">0.11</td><td class="n">−0.03</td><td class="n">−0.06</td><td class="n">−0.22</td><td class="n">−0.49 (−3.68)</td><td class="n">0.73 (7.39)</td></tr>
+ <tr><td>4-factor α</td><td class="n">0.40 (6.05)</td><td class="n">0.37</td><td class="n">0.30</td><td class="n">0.25</td><td class="n">0.18</td><td class="n">0.20</td><td class="n">0.09</td><td class="n">0.11</td><td class="n">0.01</td><td class="n">−0.13 (−1.01)</td><td class="n">0.55 (5.59)</td></tr>
+ <tr><td>5-factor α</td><td class="n">0.37 (4.54)</td><td class="n">0.37 (4.66)</td><td class="n">0.33 (4.50)</td><td class="n">0.30 (4.40)</td><td class="n">0.17 (2.44)</td><td class="n">0.20 (2.71)</td><td class="n">0.11</td><td class="n">0.14</td><td class="n">0.02</td><td class="n">0.00 (−0.01)</td><td class="n">0.55 (4.09)</td></tr>
+ <tr><td>Beta (ex ante)</td><td class="n">0.64</td><td class="n">0.79</td><td class="n">0.88</td><td class="n">0.97</td><td class="n">1.05</td><td class="n">1.12</td><td class="n">1.21</td><td class="n">1.31</td><td class="n">1.44</td><td class="n">1.70</td><td class="n">0.00</td></tr>
+ <tr><td>Volatility</td><td class="n">15.70</td><td class="n">18.70</td><td class="n">21.11</td><td class="n">23.10</td><td class="n">25.56</td><td class="n">27.58</td><td class="n">29.81</td><td class="n">31.58</td><td class="n">35.52</td><td class="n">41.68</td><td class="n">10.75</td></tr>
+ <tr><td>Sharpe ratio</td><td class="n">0.70</td><td class="n">0.63</td><td class="n">0.57</td><td class="n">0.54</td><td class="n">0.49</td><td class="n">0.48</td><td class="n">0.42</td><td class="n">0.41</td><td class="n">0.36</td><td class="n">0.28</td><td class="n">0.78</td></tr>
+ </table></div><p class="note">Stocks ranked monthly on estimated beta into deciles, equal-weighted. BAB = long low-beta decile, short high-beta decile. Five-factor = FF3 + momentum + liquidity.</p></div>`,
+ ps1capm:`<div class="ctx"><div class="h">XYZ Growth Fund: CAPM regression (Y = fund excess return, X = market excess return)</div><table class="t"><tr><th>Variable</th><th class="n">Coefficient</th><th class="n">Std. error</th><th class="n">t Stat</th><th class="n">P-value</th></tr><tr><td>Intercept</td><td class="n">0.002</td><td class="n">0.0006</td><td class="n">3.33</td><td class="n">0.001</td></tr><tr><td>Market Beta</td><td class="n">1.15</td><td class="n">0.05</td><td class="n">23</td><td class="n">0</td></tr></table></div>`,
+ ps1ff:`<div class="ctx"><div class="h">XYZ Growth Fund: Fama-French 3-factor regression</div><table class="t"><tr><th>Variable</th><th class="n">Coefficient</th><th class="n">Std. error</th><th class="n">t Stat</th><th class="n">P-value</th></tr><tr><td>Intercept</td><td class="n">0.0008</td><td class="n">0.0005</td><td class="n">1.6</td><td class="n">0.115</td></tr><tr><td>Market Beta</td><td class="n">1.1</td><td class="n">0.04</td><td class="n">27.5</td><td class="n">0</td></tr><tr><td>SMB</td><td class="n">0.4</td><td class="n">0.08</td><td class="n">5</td><td class="n">0</td></tr><tr><td>HML</td><td class="n">−0.3</td><td class="n">0.09</td><td class="n">−3.33</td><td class="n">0.001</td></tr></table></div>`,
+ decomp:`<div class="ctx"><div class="h">Sources of active return under the Carhart model (benchmark: 1,000 largest U.S. stocks)</div><table class="t"><tr><th>Factor</th><th class="n">Portfolio sens.</th><th class="n">Benchmark sens.</th><th class="n">Difference</th><th class="n">Factor return</th><th class="n">Contribution</th><th class="n">% of active</th></tr><tr><td>MKT</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">−0.05</td><td class="n">5.52%</td><td class="n">−0.2760%</td><td class="n">−13.3%</td></tr><tr><td>SMB</td><td class="n">−1.05</td><td class="n">−1.00</td><td class="n">−0.05</td><td class="n">−3.35%</td><td class="n">0.1675%</td><td class="n">8.1%</td></tr><tr><td>HML</td><td class="n">0.40</td><td class="n">0.00</td><td class="n">0.40</td><td class="n">5.10%</td><td class="n">2.0400%</td><td class="n">98.4%</td></tr><tr><td>MOM</td><td class="n">0.05</td><td class="n">0.03</td><td class="n">0.02</td><td class="n">9.63%</td><td class="n">0.1926%</td><td class="n">9.3%</td></tr></table><p class="note">Portfolio return 11.2330%, benchmark return 9.1589%. The manager calls himself a "stock picker."</p></div>`,
+ bhb1:`<div class="ctx"><table class="t"><tr><th>Sector</th><th class="n">Portfolio weight</th><th class="n">Benchmark weight</th><th class="n">Portfolio return</th><th class="n">Benchmark return</th></tr><tr><td>Energy</td><td class="n">50%</td><td class="n">50%</td><td class="n">18%</td><td class="n">10%</td></tr><tr><td>Health care</td><td class="n">30%</td><td class="n">20%</td><td class="n">−3%</td><td class="n">−2%</td></tr><tr><td>Financials</td><td class="n">20%</td><td class="n">30%</td><td class="n">10%</td><td class="n">12%</td></tr><tr class="tot"><td>Total</td><td class="n">100%</td><td class="n">100%</td><td class="n">10.1%</td><td class="n">8.2%</td></tr></table></div>`,
+ bhbres:`<div class="ctx"><div class="h">BHB attribution analysis results</div><table class="t"><tr><th>Region</th><th class="n">R<sub>P</sub></th><th class="n">R<sub>B</sub></th><th class="n">w<sub>P</sub></th><th class="n">w<sub>B</sub></th><th class="n">Allocation</th><th class="n">Selection</th><th class="n">Interaction</th><th class="n">Total</th></tr><tr><td>Americas</td><td class="n">2.80%</td><td class="n">1.20%</td><td class="n">30%</td><td class="n">30%</td><td class="n">0.00%</td><td class="n">0.48%</td><td class="n">0.00%</td><td class="n">0.48%</td></tr><tr><td>APAC</td><td class="n">−1.50%</td><td class="n">−0.50%</td><td class="n">20%</td><td class="n">30%</td><td class="n">0.05%</td><td class="n">−0.30%</td><td class="n">0.10%</td><td class="n">−0.15%</td></tr><tr><td>EMEA</td><td class="n">0.70%</td><td class="n">1.50%</td><td class="n">50%</td><td class="n">40%</td><td class="n">0.15%</td><td class="n">−0.32%</td><td class="n">−0.08%</td><td class="n">−0.25%</td></tr><tr class="tot"><td>Total</td><td class="n">0.89%</td><td class="n">0.81%</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.20%</td><td class="n">−0.14%</td><td class="n">0.02%</td><td class="n">0.08%</td></tr></table></div>`,
+ ab:`<div class="ctx"><table class="t"><tr><th>Asset</th><th class="n">r̄ (%)</th><th class="n">σ (%)</th><th class="n">α (%)</th><th class="n">β</th><th class="n">σ(e) (%)</th></tr><tr><td>Mutual Fund A</td><td class="n">0.838</td><td class="n">3.870</td><td class="n">0.164</td><td class="n">0.920</td><td class="n">1.124</td></tr><tr><td>Mutual Fund B</td><td class="n">0.862</td><td class="n">4.270</td><td class="n">0.106</td><td class="n">1.034</td><td class="n">0.951</td></tr><tr><td>Market Index</td><td class="n">0.732</td><td class="n">4.032</td><td></td><td></td><td></td></tr><tr><td>T-Bills</td><td class="n">0.004</td><td class="n">0.005</td><td></td><td></td><td></td></tr></table></div>`,
+ xyz:`<div class="ctx"><div class="h">Performance of Fund XYZ, 1976 to 2021</div><table class="t"><tr><th></th><th class="n">CAPM coef.</th><th class="n">t Stat</th><th class="n">Carhart 4-factor coef.</th><th class="n">t Stat</th></tr><tr><td>Alpha</td><td class="n">0.0100</td><td class="n">3.92</td><td class="n">0.0083</td><td class="n">3.32</td></tr><tr><td>MKT</td><td class="n">0.7017</td><td class="n">12.37</td><td class="n">0.8346</td><td class="n">14.34</td></tr><tr><td>SMB</td><td></td><td></td><td class="n">−0.3181</td><td class="n">−3.75</td></tr><tr><td>HML</td><td></td><td></td><td class="n">0.4838</td><td class="n">5.52</td></tr><tr><td>MOM</td><td></td><td></td><td class="n">0.0711</td><td class="n">1.22</td></tr></table></div>`,
+ ws1:`<div class="ctx"><table class="t"><tr><th>Sector</th><th class="n">Portfolio weight</th><th class="n">Benchmark weight</th><th class="n">Portfolio return</th><th class="n">Benchmark return</th></tr><tr><td>Energy</td><td class="n">30%</td><td class="n">30%</td><td class="n">2.8%</td><td class="n">1.2%</td></tr><tr><td>Health care</td><td class="n">20%</td><td class="n">30%</td><td class="n">−1.5%</td><td class="n">−0.5%</td></tr><tr><td>Financials</td><td class="n">50%</td><td class="n">40%</td><td class="n">0.7%</td><td class="n">1.5%</td></tr></table></div>`,
+ ws4:`<div class="ctx"><table class="t"><tr><th></th><th class="n">Fund A</th><th class="n">Fund B</th><th class="n">Fund C</th><th class="n">Fund D</th><th class="n">Market</th></tr><tr><td>Return</td><td class="n">8.25%</td><td class="n">7.21%</td><td class="n">9.44%</td><td class="n">10.12%</td><td class="n">8.6%</td></tr><tr><td>Beta</td><td class="n">0.91</td><td class="n">0.84</td><td class="n">1.02</td><td class="n">1.34</td><td class="n">1.00</td></tr><tr><td>Std. dev.</td><td class="n">3.24%</td><td class="n">3.88%</td><td class="n">3.66%</td><td class="n">3.28%</td><td class="n">3.55%</td></tr><tr><td>Tracking error</td><td class="n">0.43%</td><td class="n">0.62%</td><td class="n">0.33%</td><td class="n">1.09%</td><td></td></tr></table><p class="note">Risk-free rate = 4%.</p></div>`
+};
+
+/* ===================== QUIZZES (in-class assignments) ===================== */
+const TF = ['True','False'];
+const QUIZZES = [
+{id:'q-ap',title:'Active vs. Passive',src:'In-class quiz · Topic 1',intro:'Market efficiency forms, intrinsic value, and what they imply for active vs. passive management.',
+ qs:[
+ {q:'What is the primary distinction between active and passive management?',opts:['Passive management uses research and analysis, while active management does not.','Active management seeks to outperform a benchmark, while passive management follows an index.','Active management follows an index, while passive management seeks to outperform the market.'],ans:1,exp:'Active = try to beat a benchmark. Passive = replicate an index at low cost.'},
+ {q:'Under which market condition is active management most likely to outperform passive management?',opts:['In a highly efficient market','When markets reflect all available public and private information','In a highly inefficient market'],ans:2,exp:'Mispricings only exist in inefficient markets. Option B describes strong-form efficiency, where nobody can win.'},
+ {q:'Which of the following is true in a semi-strong efficient market?',opts:['Investors can earn excess returns using publicly available financial statements.','Stock prices reflect all past trading data, but not new public information.','Stock prices incorporate both past market data and all publicly available information.'],ans:2,exp:'Semi-strong = past market data + all public info. Option B describes weak-form only.'},
+ {q:'If a stock\'s intrinsic value is estimated at $80 but its market price is $60 in an efficient market, what is the most likely explanation?',opts:['Assuming that the future cash flows of an asset are accurately estimated, the asset\'s risk is overestimated.','The stock is undervalued, presenting a profitable opportunity for active investors.','The market price already reflects all available information, and the intrinsic value estimate is likely incorrect.'],ans:2,exp:'In an efficient market, trust the price over your model. Note option A has the direction backwards: overestimating risk would make your intrinsic value too low, not too high.'},
+ {q:'Which of the following observations would provide evidence against the semi-strong form of the efficient market hypothesis?',opts:['Low P/E stocks tend to generate positive abnormal returns.','Stock prices quickly adjust to new earnings announcements.','Mutual fund managers do not consistently outperform the market after fees.'],ans:0,exp:'P/E is public info. If a simple public screen earns abnormal returns, public info isn\'t fully priced. B and C support efficiency.'},
+ {q:'Which form of market efficiency states that stock prices reflect all available information, including insider information?',opts:['Weak-form efficiency','Semi-strong-form efficiency','Strong-form efficiency'],ans:2,keep:true,exp:'Strong form includes private/insider information.'},
+ {q:'Which of the following statements is most accurate regarding technical and fundamental analysis?',opts:['Technical analysis is effective in weak-form efficient markets.','Investors can consistently beat the market using moving averages in a semi-strong efficient market.','Technical and fundamental analysis are ineffective in strong-form efficient markets.'],ans:2,exp:'Strong form contains weak and semi-strong, so neither type of analysis works. Technical analysis already fails under weak form.'},
+ {q:'A researcher tests whether stock prices react immediately to earnings announcements. What form of efficiency is being tested?',opts:['Strong-form efficiency','Semi-strong form efficiency','Weak-form efficiency'],ans:1,exp:'Earnings announcements are new public information → semi-strong (event study).'},
+ {q:'A hedge fund manager claims they can outperform the market using private information about upcoming mergers. If this is true, which form of market efficiency is violated?',opts:['Strong-form efficiency','Semi-strong form efficiency','Weak-form efficiency'],ans:0,exp:'Profiting from private info violates strong form. It says nothing against semi-strong or weak.'},
+ {q:'David is a technical analyst who predicts future prices by studying past price patterns and trading volume, using a moving-average algorithm. If his strategy consistently works, what does this imply about market efficiency?',opts:['The market is weak-form efficient because technical analysis should always work.','The market is not weak-form efficient because past prices contain useful predictive information.','The market is semi-strong efficient, which allows technical analysis to work in the short term.'],ans:1,exp:'If past prices predict future prices, the market fails weak form (and therefore semi-strong too).'}
+ ]},
+{id:'q-sw',title:'David Swensen Video',src:'In-class quiz · Topic 2',intro:'Yale ECON 252 guest lecture: three sources of return, buy-and-hold history, efficiency across asset classes, and the Barron\'s critique.',
+ qs:[
+ {q:'In the 1980s, endowment funds mainly invested in U.S. stocks and bonds.',opts:TF,ans:0,tf:true,exp:'True. Swensen\'s survey: roughly 50% U.S. stocks, 40% U.S. bonds and cash, 10% alternatives.'},
+ {q:'Swensen describes buy-and-hold returns by asset class from 1925 to 2009. Which generated the smallest return?',opts:['Treasury bonds.','Equities.','Small stocks.','Treasury bills.'],ans:3,exp:'T-bills grew about 21x, barely ahead of inflation (about 12x).'},
+ {q:'Swensen describes buy-and-hold returns by asset class from 1925 to 2009. Which generated the largest return?',opts:['Treasury bills.','Treasury bonds.','Corporate bonds.','Small stocks.'],ans:3,exp:'Small stocks grew about 12,226x, vs. about 2,592x for large stocks.'},
+ {q:'Swensen looks at the distribution of returns to assess market efficiency. Which of these is the least efficient?',opts:['Large cap (capitalization) stocks.','Bond markets.','Venture capital.','Real estate.'],ans:2,exp:'Venture capital had by far the widest top-to-bottom quartile spread (about 43 points).'},
+ {q:'Which of these four asset classes is the most efficient, according to Swensen\'s analysis?',opts:['Large cap (capitalization) stocks.','Real estate.','Venture capital.','Bond markets.'],ans:3,exp:'Bonds had the narrowest manager dispersion (about 0.5%). Large-cap stocks were next (about 2%).'},
+ {q:'You think domestic stocks are expensive and foreign stocks are cheap, so you invest more in foreign stocks and less in domestic stocks. This is a/an:',opts:['Market timing decision.','Asset allocation decision.','Security selection decision.'],ans:0,exp:'This is Swensen\'s own example of market timing: a short-term deviation from long-term target weights based on a valuation view.'},
+ {q:'According to a study by Roger Ibbotson, the asset allocation decision accounts for more than 90% of the variability of returns in institutional portfolios.',opts:TF,ans:0,tf:true,exp:'True. Swensen goes further and says asset allocation explains more than 100% of returns, since timing and selection are negative-sum after costs.'},
+ {q:'Which of the following was NOT a criticism the Barron\'s article (November 2008) expressed about the Swensen approach?',opts:['Overemphasis on alternative investments.','The decision to allow Andrew Golden to leave the Yale portfolio and manage the Princeton portfolio.','Lack of diversification.'],ans:1,exp:'Barron\'s criticized the heavy use of alternatives and said they didn\'t provide enough diversification or liquidity. Andrew Golden (a former Swensen trainee who runs Princeton\'s endowment) wasn\'t part of the critique.'},
+ {q:'Which of the following is NOT one of the three sources of return Swensen outlines for individual and institutional investors?',opts:['Asset allocation decision.','Security selection decision.','Market timing decision.','Volatility timing decision.'],ans:3,exp:'The three tools are asset allocation, market timing, and security selection.'},
+ {q:'A portfolio manager who is trying to generate alpha is more likely to use:',opts:['hedge fund.','ETFs.','indexing.'],ans:0,exp:'ETFs and indexing deliver the market (beta). Alpha-seeking managers go to less efficient strategies like hedge funds.'}
+ ]},
+{id:'q-q6',title:'Quiz 6: Asset Pricing Models',src:'In-class quiz · Topic 3',intro:'CAPM, Fama-French, and reading regression output for Fund XYZ.',ctxNote:'Questions 5 to 10 use the Fund XYZ table.',ctx:'xyz',
+ qs:[
+ {q:'A stock\'s alpha measures the stock\'s:',opts:['abnormal return.','expected return.','excess return.'],ans:0,exp:'Alpha is the return beyond what the model predicts. Excess return is just return minus r<sub>f</sub>.'},
+ {q:'In the Fama and French three-factor world, what types of stocks have high required returns?',opts:['large-cap stocks','growth stocks','value stocks'],ans:2,exp:'High B/M (value) stocks load positively on HML and earn the value premium. Small-caps too, but large-caps and growth stocks have lower required returns. (You missed this one in class.)',flag:true},
+ {q:'The size factor (SMB) in the Fama-French three-factor model is a portfolio that is long small-cap stocks and short large-cap stocks.',opts:TF,ans:0,tf:true,exp:'True. Small minus big.'},
+ {q:'The value factor (HML) in the Fama-French three-factor model is a portfolio that is long growth stocks and short value stocks.',opts:TF,ans:1,tf:true,exp:'False. It\'s the reverse: long high B/M (value), short low B/M (growth).'},
+ {q:'The systematic risk of Fund XYZ is ______ the stock market as a whole.',opts:['below','above','indeterminable compared to'],ans:0,keep:true,exp:'CAPM beta = 0.7017 &lt; 1.',ctx:true},
+ {q:'Did Fund XYZ outperform the market?',opts:TF,ans:0,tf:true,exp:'True. CAPM alpha = 0.0100 with t = 3.92, so it earned significantly more than its beta would predict.',ctx:true},
+ {q:'Fund XYZ should be plotted ______ the Security Market Line.',opts:['on','above','below'],ans:1,keep:true,exp:'Positive, significant alpha → above the SML.',ctx:true},
+ {q:'The performance of the fund is consistent with the Carhart four-factor model.',opts:TF,ans:1,tf:true,exp:'False. The Carhart alpha (0.0083) is still significant (t = 3.32). A model is "consistent" with a fund\'s returns only if alpha is zero.',ctx:true},
+ {q:'What is the fund\'s investment style?',opts:['Small-cap value','Large-cap value','Large-cap growth'],ans:1,exp:'SMB = −0.32 (significant) → large-cap. HML = +0.48 (significant) → value. Sounds a lot like Berkshire.',ctx:true},
+ {q:'Considering the results from the Carhart four-factor model, what is the abnormal return?',opts:['0.0711','3.32','0.0083'],ans:2,keep:true,exp:'Abnormal return = the alpha (intercept) = 0.0083. 3.32 is its t-stat and 0.0711 is the MOM loading.',ctx:true}
+ ]},
+{id:'q-a2',title:'Assignment 2 Part 1: Smart Beta',src:'In-class assignment · Topic 5',intro:'The factors behind smart beta and how smart beta ETFs are built.',
+ qs:[
+ {q:'Which one of the following is a possible reason that smaller firms tend to have higher average returns than larger firms?',opts:['Small firms\' stocks do not trade as often as larger firms and are thus less liquid; investors in smaller firms require higher returns for accepting this liquidity risk.','Smaller firms are always more profitable than larger firms.','Smaller firms have higher liquidity.'],ans:0,exp:'Liquidity risk is one of the case\'s explanations. Small firms are actually less profitable on assets, and less liquid.'},
+ {q:'What does a high book-to-market (B/M) ratio generally indicate about a stock?',opts:['It is likely a value stock.','It is likely a growth stock with high returns on capital.','It is a large-cap stock.'],ans:0,exp:'High B/M = cheap relative to book = value.'},
+ {q:'How is the profitability factor typically defined in factor investing?',opts:['As the operating profit relative to book value.','As the B/M ratio.','As the operating profit relative to market capitalization.'],ans:0,exp:'Fama-French: operating profit (revenue − COGS − SG&amp;A − interest) ÷ book equity.'},
+ {q:'Which of the following best describes the investment factor in the Fama-French model?',opts:['It is the percentage change in the value of a firm\'s assets.','It is based on the dividend yield of a firm.','It is the firm\'s price-to-earnings ratio.'],ans:0,exp:'Investment = annual % change in total assets. Conservative (low-investment) firms earn more.'},
+ {q:'The momentum effect is best described as:',opts:['The tendency of stocks that have performed well (in price appreciation) in the recent past to continue performing well in the near future, and similarly for underperformers to continue lagging.','The return differential between high-profitability and low-profitability stocks.','The difference in returns between large-cap and small-cap stocks.'],ans:0,exp:'Momentum = past winners keep winning. B is RMW; C is (reverse) SMB.'},
+ {q:'How is the SMB (Small Minus Big) factor typically constructed?',opts:['By taking the difference in returns between small-cap stocks and large-cap stocks.','By taking the difference in returns between high and low book-to-market stocks.','By taking the difference in returns between high-momentum and low-momentum stocks.'],ans:0,exp:'Small minus big. B is HML; C is MOM.'},
+ {q:'What best describes a smart beta portfolio?',opts:['A portfolio that uses a rules-based approach and focuses on factor-based weighting rather than market-cap weighting.','An actively managed portfolio that focuses on stock-picking.','A passively managed portfolio weighted by market capitalization.'],ans:0,exp:'Rules-based, factor-weighted. Passive implementation, active-looking weights.'},
+ {q:'Which of the following is true of dividend and minimum-volatility ETFs?',opts:['Dividend ETFs hold stocks with high dividend yields, while minimum-volatility ETFs focus on stocks with low volatility.','Both are smart beta ETFs that target momentum factors.','Dividend ETFs focus on low-volatility stocks, while minimum-volatility ETFs focus on high-yield stocks.'],ans:0,exp:'Exactly what the names say.'},
+ {q:'No common construction methodology is used across the smart beta ETFs sold by different firms. Each uses different financial variables and methods of calculating weights.',opts:TF,ans:0,tf:true,exp:'True. That\'s why ETFs with the same goal can perform differently.'},
+ {q:'The iShares Edge MSCI USA Value Factor ETF (VLUE) is indexed to the MSCI USA Enhanced Value Index, which weights stocks on three valuation metrics: forward P/E, enterprise value to operating cash flow, and price-to-book.',opts:TF,ans:0,tf:true,exp:'True, straight from the case.'}
+ ]},
+{id:'q-bf',title:'In-class 13: Buffett\'s Alpha',src:'In-class assignment · Topic 4',intro:'Frazzini, Kabiller, and Pedersen (2018): track record, leverage, public vs. private, and factor exposures.',
+ qs:[
+ {q:'What is Warren Buffett\'s average leverage ratio according to the study?',opts:['2.5 to 1','1.7 to 1','1.0 to 1'],ans:1,keep:true,exp:'About 1.7 to 1 (total assets minus cash, over equity, at market value).'},
+ {q:'Which factor does Buffett\'s portfolio NOT significantly load on, according to Buffett\'s Alpha?',opts:['Momentum (UMD)','Value (HML)','Quality Minus Junk (QMJ)'],ans:0,exp:'UMD loadings are small and insignificant. He doesn\'t chase trends. HML and QMJ are both significant.'},
+ {q:'How does Buffett primarily achieve his exceptional returns?',opts:['Trading high-risk derivatives','Investing heavily in small-cap growth stocks','Leveraging safe, high-quality, and cheap stocks'],ans:2,exp:'The paper\'s headline conclusion. He\'s large-cap value, not small-cap growth.'},
+ {q:'What distinguishes Buffett\'s use of leverage from typical market leverage?',opts:['It is sourced primarily from high-interest corporate debt.','It includes low-cost insurance float and deferred taxes.','It is exclusively based on private equity financing.'],ans:1,exp:'Float cost about 1.72% a year, about 3 points below T-bills. Deferred taxes act like an interest-free loan.'},
+ {q:'How is the "Betting Against Beta" (BAB) factor constructed?',opts:['By going long low-beta stocks and short high-beta stocks, scaled to achieve beta neutrality','By focusing exclusively on small-cap stocks with high volatility','By investing equally in all stocks within a market index, regardless of beta'],ans:0,exp:'Long low beta, short high beta, each side levered so the portfolio\'s beta is zero.'},
+ {q:'What does the study conclude about Buffett\'s skill?',opts:['It is based on trading derivatives and exploiting market inefficiencies.','It is primarily due to his CEO abilities in managing private companies.','It lies in leveraging safe, high-quality, and value-driven stocks systematically.'],ans:2,exp:'And his public stocks outperformed his private companies, which points to stock selection over CEO skill.'},
+ {q:'Which statement regarding Buffett\'s track record is NOT true?',opts:['Berkshire earned a higher Sharpe ratio than the market.','Berkshire realized an average annual return of 18.6% in excess of the T-bill rate, outperforming the general stock market over 1976 to 2017.','Berkshire realized a volatility of 23.5%, lower than the market volatility over 1976 to 2017.'],ans:2,exp:'Berkshire\'s 23.5% volatility was HIGHER than the market\'s 15.3%. The Sharpe (0.79 vs. 0.49) and 18.6% excess return are true.'},
+ {q:'Which statement regarding Buffett\'s investment style is NOT true?',opts:['Buffett tends to invest in low-beta stocks.','Buffett tends to invest in high-beta stocks.','Buffett tends to invest in value stocks.'],ans:1,exp:'His positive BAB loading means he buys low-beta (safe) stocks. Berkshire\'s own beta is only 0.69.'},
+ {q:'The magnitude of Buffett\'s leverage fully explains how he outperforms the market.',opts:TF,ans:1,tf:true,exp:'False. The market levered 1.7x gives about 12.7%, far below Berkshire\'s 18.6%.'},
+ {q:'Decomposing Berkshire\'s portfolio into public stocks and private companies, the article found that the public stocks performed better than the private companies.',opts:TF,ans:0,tf:true,exp:'True. Public Sharpe 0.74 vs. private 0.45, suggesting stock selection matters more than his effect on management.'}
+ ]},
+{id:'q-pe',title:'Worksheet: Performance Evaluation',src:'In-class worksheet · Topic 6',intro:'The calculation side: BHB attribution and the four risk-adjusted measures. Type your answers (in percent where noted) and submit to grade.',
+ qs:[
+ {type:'num',ctx2:'ws1',q:'1. Decompose the manager\'s performance into allocation, selection, and interaction effects (totals across sectors).',fields:[{label:'Portfolio return',ans:0.89,tol:0.005,unit:'%'},{label:'Benchmark return',ans:0.81,tol:0.005,unit:'%'},{label:'Allocation',ans:0.20,tol:0.005,unit:'%'},{label:'Selection',ans:-0.14,tol:0.005,unit:'%'},{label:'Interaction',ans:0.02,tol:0.005,unit:'%'}],
+  exp:`R<sub>P</sub> = .3(2.8) + .2(−1.5) + .5(0.7) = 0.89%. R<sub>B</sub> = .3(1.2) + .3(−0.5) + .4(1.5) = 0.81%. Active = 0.08%.<br>Allocation: Energy 0; HC (−.1)(−0.5) = +0.05; Fin (+.1)(1.5) = +0.15 → <strong>0.20%</strong>.<br>Selection: Energy .3(1.6) = 0.48; HC .3(−1.0) = −0.30; Fin .4(−0.8) = −0.32 → <strong>−0.14%</strong>.<br>Interaction: Energy 0; HC (−.1)(−1.0) = +0.10; Fin (.1)(−0.8) = −0.08 → <strong>0.02%</strong>.<br>Check: 0.20 − 0.14 + 0.02 = 0.08 ✓ (Same numbers as the BHB example handout.)`},
+ {q:'2. Performance attribution:',opts:['measures the excess performance of a portfolio.','explains the proportion of returns due to manager skill.','explains how the excess performance or risk was achieved.'],ans:2,exp:'Attribution = the "why/how." Measuring excess performance is measurement; judging skill is appraisal.'},
+ {q:'3. Performance appraisal:',opts:['identifies the sources of under- or outperformance.','decomposes a portfolio\'s risk and return into their constituent parts.','uses the results of risk, return, and attribution analyses to assess the quality of a portfolio\'s performance.'],ans:2,exp:'A and B both describe attribution. Appraisal judges quality: luck or skill.'},
+ {type:'num',ctx2:'ws4',q:'4a. Jensen\'s alpha for each fund (r<sub>f</sub> = 4%, market = 8.6%).',fields:[{label:'α Fund A',ans:0.064,tol:0.005,unit:'%'},{label:'α Fund B',ans:-0.654,tol:0.005,unit:'%'},{label:'α Fund C',ans:0.748,tol:0.005,unit:'%'},{label:'α Fund D',ans:-0.044,tol:0.005,unit:'%'}],
+  exp:`α = R − [4 + β(8.6 − 4)].<br>A: 8.25 − 8.186 = <strong>0.064%</strong>. B: 7.21 − 7.864 = <strong>−0.654%</strong>. C: 9.44 − 8.692 = <strong>0.748%</strong>. D: 10.12 − 10.164 = <strong>−0.044%</strong>.<br>Rank: <strong>C, A, D, B</strong>.`},
+ {type:'num',ctx2:'ws4',q:'4b. Treynor measure for each fund.',fields:[{label:'Treynor A',ans:4.670,tol:0.01},{label:'Treynor B',ans:3.821,tol:0.01},{label:'Treynor C',ans:5.333,tol:0.01},{label:'Treynor D',ans:4.567,tol:0.01}],
+  exp:`(R − 4) / β. A: 4.25/0.91 = <strong>4.670</strong>. B: 3.21/0.84 = <strong>3.821</strong>. C: 5.44/1.02 = <strong>5.333</strong>. D: 6.12/1.34 = <strong>4.567</strong>. Market = 4.6.<br>Rank: <strong>C, A, D, B</strong>.`},
+ {type:'num',ctx2:'ws4',q:'4c. Sharpe ratio for each fund.',fields:[{label:'Sharpe A',ans:1.312,tol:0.005},{label:'Sharpe B',ans:0.827,tol:0.005},{label:'Sharpe C',ans:1.486,tol:0.005},{label:'Sharpe D',ans:1.866,tol:0.005}],
+  exp:`(R − 4) / σ. A: 4.25/3.24 = <strong>1.312</strong>. B: 3.21/3.88 = <strong>0.827</strong>. C: 5.44/3.66 = <strong>1.486</strong>. D: 6.12/3.28 = <strong>1.866</strong>. Market = 4.6/3.55 = 1.296.<br>Rank: <strong>D, C, A, B</strong>. D jumps to first because it has low total volatility for its high beta.`},
+ {type:'num',ctx2:'ws4',q:'4d. Appraisal ratio for each fund.',fields:[{label:'AR Fund A',ans:0.149,tol:0.005},{label:'AR Fund B',ans:-1.055,tol:0.005},{label:'AR Fund C',ans:2.267,tol:0.005},{label:'AR Fund D',ans:-0.040,tol:0.005}],
+  exp:`α / tracking error. A: 0.064/0.43 = <strong>0.149</strong>. B: −0.654/0.62 = <strong>−1.055</strong>. C: 0.748/0.33 = <strong>2.267</strong>. D: −0.044/1.09 = <strong>−0.040</strong>.<br>Rank: <strong>C, A, D, B</strong>.`},
+ {q:'4e. Which fund ranks first under the Sharpe ratio but has a negative Jensen\'s alpha?',opts:['Fund A','Fund B','Fund C','Fund D'],ans:3,keep:true,exp:'Fund D: highest Sharpe (1.866) but α = −0.044%. It earned less than CAPM requires for its high beta (1.34), yet its total volatility is low. Different measures, different risk definitions, different rankings.'}
+ ]}
+];
+
+/* ===================== FORMULA SHEET ===================== */
+const FORMULAS = [
+ {l:'A',t:'CAPM',k:'capm beta market risk premium expected return',h:`<div class="f">E(r<sub>i</sub>) − r<sub>f</sub> = β<sub>i</sub> × [E(r<sub>m</sub>) − r<sub>f</sub>]</div><div class="f">β<sub>i</sub> = <span class="frac"><span>Cov(r<sup>e</sup><sub>i,t</sub>, r<sup>e</sup><sub>m,t</sub>)</span><span>σ<sup>2</sup><sub>m</sub></span></span></div><p>Reward for asset i = risk for asset i × market risk premium.</p>`},
+ {l:'B',t:'Fama-French three-factor model',k:'fama french three factor smb hml size value',h:`<div class="f">E(r<sup>e</sup><sub>i,t</sub>) = β<sub>i</sub>E(MKT<sub>t</sub>) + s<sub>i</sub>E(SMB<sub>t</sub>) + h<sub>i</sub>E(HML<sub>t</sub>)</div>`},
+ {l:'C',t:'Carhart four-factor model',k:'carhart four factor momentum umd mom',h:`<div class="f">E(r<sup>e</sup><sub>i,t</sub>) = β<sub>i</sub>E(MKT) + s<sub>i</sub>E(SMB) + h<sub>i</sub>E(HML) + u<sub>i</sub>E(UMD)</div><ul><li>r<sup>e</sup><sub>i,t</sub> = r<sub>i,t</sub> − r<sub>f,t</sub>: excess return</li><li>MKT = market excess return</li><li>SMB = long small, short large</li><li>HML = long value, short growth</li><li>UMD = long high prior return, short low prior return</li></ul>`},
+ {l:'D',t:'Sharpe ratio',k:'sharpe total risk standard deviation',h:`<div class="f">SR<sub>i</sub> = <span class="frac"><span>r̄<sub>i</sub> − r̄<sub>f</sub></span><span>σ<sub>i</sub></span></span></div><p>Excess return per unit of <strong>total</strong> risk.</p>`},
+ {l:'E',t:'Treynor ratio',k:'treynor beta systematic',h:`<div class="f">TR<sub>i</sub> = <span class="frac"><span>r̄<sub>i</sub> − r̄<sub>f</sub></span><span>β<sub>i</sub></span></span></div><p>Excess return per unit of <strong>systematic</strong> risk. Not for negative-β portfolios.</p>`},
+ {l:'F',t:'Sortino ratio',k:'sortino downside semi standard deviation mar minimum acceptable',h:`<div class="f">SR<sub>D</sub> = <span class="frac"><span>r̄<sub>i</sub> − r̄<sub>MAR</sub></span><span>σ<sub>D</sub></span></span> &nbsp;&nbsp; σ<sub>D</sub> = [ Σ<sub>t=1..N</sub> min(r<sub>t</sub> − r<sub>MAR</sub>, 0)<sup>2</sup> / N ]<sup>1/2</sup></div><p>Divide by all N periods. Periods above MAR contribute zero.</p>`},
+ {l:'G',t:'Jensen\'s alpha',k:'jensen alpha regression intercept abnormal',h:`<div class="f">r<sup>e</sup><sub>i,t</sub> = α<sub>i</sub> + β<sub>i</sub>r<sup>e</sup><sub>m,t</sub> + e<sub>i,t</sub></div><p>Alpha = intercept. Positive = beat the market risk-adjusted; the max extra fee worth paying.</p>`},
+ {l:'H',t:'Appraisal ratio',k:'appraisal ratio tracking error idiosyncratic information',h:`<div class="f">AR<sub>i</sub> = <span class="frac"><span>α<sub>i</sub></span><span>σ(e<sub>i,t</sub>)</span></span></div><p>Alpha ÷ standard error of the regression (tracking error / idiosyncratic risk).</p>`},
+ {l:'I',t:'Attribution analysis (BHB)',k:'attribution bhb brinson allocation selection interaction sector',wide:true,h:`<div class="f">Active return = R<sub>P</sub> − R<sub>B</sub> = Allocation (A) + Selection (S) + Interaction (I)</div><div class="grid3"><div class="f">A<sub>i</sub> = (w<sub>P,i</sub> − w<sub>B,i</sub>) × R<sub>B,i</sub></div><div class="f">S<sub>i</sub> = w<sub>B,i</sub> × (R<sub>P,i</sub> − R<sub>B,i</sub>)</div><div class="f">I<sub>i</sub> = (w<sub>P,i</sub> − w<sub>B,i</sub>) × (R<sub>P,i</sub> − R<sub>B,i</sub>)</div></div><p>w<sub>P,i</sub>, R<sub>P,i</sub> = portfolio weight and return in sector i; w<sub>B,i</sub>, R<sub>B,i</sub> = benchmark weight and return.</p>`},
+ {l:'+',t:'Not on the sheet: CAPM alpha shortcut',k:'alpha sml required return underpriced overpriced',extra:true,h:`<div class="f">α = E(r) or actual r − [r<sub>f</sub> + β(E(r<sub>m</sub>) − r<sub>f</sub>)]</div><p>α &gt; 0 → above the SML (underpriced). α &lt; 0 → below (overpriced).</p>`},
+ {l:'+',t:'Not on the sheet: expected return from prices',k:'holding period return dividend price expected',extra:true,h:`<div class="f">E(r) = <span class="frac"><span>P<sub>1</sub> − P<sub>0</sub> + D<sub>1</sub></span><span>P<sub>0</sub></span></span></div><p>Use it to get the "actual/expected" return before computing alpha (PS2 #10).</p>`},
+ {l:'+',t:'Not on the sheet: multifactor expected return',k:'multifactor apt expected return factor premium lambda',extra:true,h:`<div class="f">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i,1</sub>λ<sub>1</sub> + β<sub>i,2</sub>λ<sub>2</sub> + … + β<sub>i,K</sub>λ<sub>K</sub></div><p>λ = factor risk premium (for traded factors, the average factor return). Add r<sub>f</sub> once.</p>`},
+ {l:'+',t:'Not on the sheet: factor return decomposition',k:'active return factor tilts security selection decomposition',extra:true,h:`<div class="f">Factor tilt return = Σ<sub>k</sub> (β<sub>P,k</sub> − β<sub>B,k</sub>) × f<sub>k</sub></div><div class="f">Security selection = (R<sub>P</sub> − R<sub>B</sub>) − Factor tilt return</div>`},
+ {l:'+',t:'Not on the sheet: t-statistic',k:'t stat significance regression p value',extra:true,h:`<div class="f">t = <span class="frac"><span>coefficient</span><span>standard error</span></span></div><p>|t| &gt; ~2 (p &lt; 0.05) → significant at 5%.</p>`},
+ {l:'+',t:'Not on the sheet: smart beta weights',k:'z score fundamental index weight smart beta book to market',extra:true,h:`<div class="f">w<sub>i,j</sub> = F<sub>i,j</sub> / Σ<sub>i</sub>F<sub>i,j</sub> &nbsp;&nbsp; z<sub>i,j</sub> = (F<sub>i,j</sub> − μ(F<sub>j</sub>)) / σ(F<sub>j</sub>)</div><div class="f">B/M = Book equity / Market cap</div>`},
+ {l:'+',t:'Not on the sheet: Buffett\'s leverage',k:'leverage buffett total assets cash equity',extra:true,h:`<div class="f">L<sub>t</sub> = (TA<sup>MV</sup><sub>t</sub> − Cash<sup>MV</sup><sub>t</sub>) / Equity<sup>MV</sup><sub>t</sub> ≈ 1.7</div><div class="f">Private<sup>MV</sup> = TA<sup>MV</sup> − Public<sup>MV</sup> − Cash<sup>MV</sup></div>`}
+];
+/* ===================== APP ===================== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LET='ABCDEFGH';
+
+/* ---------- top tabs ---------- */
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.classList.toggle('active',x===b));
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+b.dataset.view));
+  window.scrollTo({top:0});
+}));
+
+/* ---------- review sidebar + toc ---------- */
+function showTopic(id){
+  $$('#review-side button').forEach(b=>b.classList.toggle('active',b.dataset.topic===id));
+  $$('.topic').forEach(t=>t.classList.toggle('active',t.id===id));
+  const art=$('#'+id), toc=$('#review-toc'); toc.innerHTML='';
+  $$('.card > h3',art).forEach((h,i)=>{
+    const card=h.parentElement; if(!card.id) card.id=id+'-c'+i;
+    const a=document.createElement('a'); a.href='#'+card.id;
+    a.textContent=h.childNodes[0].textContent.trim();
+    a.addEventListener('click',e=>{e.preventDefault();const y=card.getBoundingClientRect().top+scrollY-130;scrollTo({top:y,behavior:'smooth'});});
+    toc.appendChild(a);
+  });
+  window.scrollTo({top:0});
+}
+$$('#review-side button').forEach(b=>b.addEventListener('click',()=>showTopic(b.dataset.topic)));
+
+/* ---------- charts ---------- */
+const C={navy:'#1f3a68',navy2:'#2d5299',soft:'#9fb3d6',green:'#1f7a4d',red:'#b4382f',grid:'#e6e4dd',ink:'#4a5468',muted:'#7b8496',amber:'#c48a12'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function svg(w,h,body){return `<svg viewBox="0 0 ${w} ${h}" role="img" font-family="Inter,Arial,sans-serif">${body}</svg>`}
+function hbar(rows,{log=false,fmt=v=>v,title='',color=C.navy}={}){
+  const W=720,rowH=34,L=150,R=70,T=title?30:8,H=T+rows.length*rowH+8;
+  const max=Math.max(...rows.map(r=>r[1]));
+  const sc=v=>log?(Math.log10(v)/Math.log10(max))*(W-L-R):(v/max)*(W-L-R);
+  let b=title?`<text x="0" y="16" font-size="13" font-weight="600" fill="${C.ink}">${esc(title)}</text>`:'';
+  rows.forEach((r,i)=>{const y=T+i*rowH;const w=Math.max(2,sc(r[1]));
+    b+=`<text x="${L-10}" y="${y+21}" text-anchor="end" font-size="13" fill="${C.ink}">${esc(r[0])}</text>`;
+    b+=`<rect x="${L}" y="${y+6}" width="${w}" height="${rowH-12}" rx="3" fill="${r[2]||color}"/>`;
+    b+=`<text x="${L+w+8}" y="${y+21}" font-size="12.5" font-weight="600" fill="${C.ink}">${esc(fmt(r[1]))}</text>`;});
+  return svg(W,H,b);
+}
+function vbar(rows,{title='',fmt=v=>v,yfmt=v=>v,w=360,h=230}={}){
+  const L=48,R=10,T=title?30:12,B=30,ih=h-T-B,iw=w-L-R;
+  const vals=rows.map(r=>r[1]);let mx=Math.max(0,...vals),mn=Math.min(0,...vals);
+  const pad=(mx-mn)*0.12;mx+=pad;if(mn<0)mn-=pad;
+  const y=v=>T+(mx-v)/(mx-mn)*ih;
+  let b=title?`<text x="0" y="16" font-size="13" font-weight="600" fill="${C.ink}">${esc(title)}</text>`:'';
+  const ticks=5;for(let i=0;i<=ticks;i++){const v=mn+(mx-mn)*i/ticks;b+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="${C.muted}">${esc(yfmt(v))}</text>`;}
+  b+=`<line x1="${L}" x2="${w-R}" y1="${y(0)}" y2="${y(0)}" stroke="${C.ink}" stroke-width="1"/>`;
+  const bw=iw/rows.length;
+  rows.forEach((r,i)=>{const x=L+i*bw+bw*0.18,ww=bw*0.64,v=r[1];const col=r[2]||(v>=0?C.navy:C.red);
+    b+=`<rect x="${x}" y="${Math.min(y(v),y(0))}" width="${ww}" height="${Math.abs(y(v)-y(0))}" rx="2" fill="${col}"/>`;
+    b+=`<text x="${x+ww/2}" y="${h-10}" text-anchor="middle" font-size="11.5" fill="${C.ink}">${esc(r[0])}</text>`;
+    b+=`<text x="${x+ww/2}" y="${v>=0?y(v)-5:y(v)+13}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${C.ink}">${esc(fmt(v))}</text>`;});
+  return svg(w,h,b);
+}
+function lineSML({rf,rm,pts=[],xmax=2,ymax=null,title='',grid=[]}){
+  const W=520,H=280,L=50,R=20,T=title?30:14,B=36,iw=W-L-R,ih=H-T-B;
+  const ym=ymax||rf+(rm-rf)*xmax*1.15;
+  const X=v=>L+v/xmax*iw, Y=v=>T+(ym-v)/ym*ih;
+  let b=title?`<text x="0" y="16" font-size="13" font-weight="600" fill="${C.ink}">${esc(title)}</text>`:'';
+  for(let i=0;i<=4;i++){const v=ym*i/4;b+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.grid}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="${C.muted}">${v.toFixed(1)}%</text>`;}
+  for(let i=0;i<=4;i++){const v=xmax*i/4;b+=`<text x="${X(v)}" y="${H-18}" text-anchor="middle" font-size="10.5" fill="${C.muted}">${v.toFixed(1)}</text>`;}
+  b+=`<text x="${L+iw/2}" y="${H-3}" text-anchor="middle" font-size="11.5" fill="${C.ink}">Beta (β)</text>`;
+  b+=`<line x1="${X(0)}" y1="${Y(rf)}" x2="${X(xmax)}" y2="${Y(rf+(rm-rf)*xmax)}" stroke="${C.navy}" stroke-width="2.5"/>`;
+  b+=`<text x="${X(xmax)-4}" y="${Y(rf+(rm-rf)*xmax)-8}" text-anchor="end" font-size="12" font-weight="700" fill="${C.navy}">SML</text>`;
+  grid.forEach(g=>{b+=`<line x1="${X(g[0])}" x2="${X(g[0])}" y1="${Y(0)}" y2="${Y(g[1])}" stroke="${C.soft}" stroke-dasharray="3 3"/><line x1="${X(0)}" x2="${X(g[0])}" y1="${Y(g[1])}" y2="${Y(g[1])}" stroke="${C.soft}" stroke-dasharray="3 3"/>`;});
+  pts.forEach(p=>{const req=rf+(rm-rf)*p.b;
+    b+=`<line x1="${X(p.b)}" x2="${X(p.b)}" y1="${Y(req)}" y2="${Y(p.r)}" stroke="${p.c}" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+    b+=`<circle cx="${X(p.b)}" cy="${Y(p.r)}" r="5.5" fill="${p.c}"/><text x="${X(p.b)+9}" y="${Y(p.r)+4}" font-size="11.5" font-weight="600" fill="${p.c}">${esc(p.l)}</text>`;});
+  return svg(W,H,b);
+}
+const CHARTS={
+ indexShare:()=>{const rows=[['2010 ($9.9T)',[81,10,9]],['2020 ($24.9T)',[60,19,21]]];const cols=[C.soft,C.amber,C.navy],names=['Active funds','Index mutual funds','Index ETFs'];
+   const W=720,L=120,R=20,rowH=44;let b='';rows.forEach((r,i)=>{let x=L;const y=10+i*rowH;b+=`<text x="${L-10}" y="${y+22}" text-anchor="end" font-size="13" fill="${C.ink}">${r[0]}</text>`;
+   r[1].forEach((v,j)=>{const w=v/100*(W-L-R);b+=`<rect x="${x}" y="${y}" width="${w}" height="30" fill="${cols[j]}"/>`;if(v>=8)b+=`<text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-size="12" font-weight="600" fill="${j===0?C.navy:'#fff'}">${v}%</text>`;x+=w;});});
+   let lx=L;names.forEach((n,j)=>{b+=`<rect x="${lx}" y="${16+rows.length*rowH}" width="11" height="11" fill="${cols[j]}"/><text x="${lx+16}" y="${26+rows.length*rowH}" font-size="12" fill="${C.ink}">${n}</text>`;lx+=150;});
+   return svg(W,40+rows.length*rowH,b)+`<div class="cap">Share of total fund assets, year-end (2021 ICI Fact Book, from slide 5).</div>`;},
+ swensenBH:()=>hbar([['Inflation',12,C.muted],['Treasury bills',21],['Treasury bonds',86],['Large stocks',2592],['Small stocks',12226,C.green]],{log:true,fmt:v=>v.toLocaleString()+'x',title:'Growth of $1, 1925 to 2009 (log scale)'})+`<div class="cap">Figures as cited in the lecture. Corporate bonds weren't shown in this version of the lecture.</div>`,
+ swensenDisp:()=>hbar([['Bonds',0.5,C.green],['Large-cap U.S.',2.0,C.green],['Foreign stocks',4.0],['Hedge funds',7.1],['Real estate',9.3],['LBOs',13.7,C.red],['Venture capital',43.2,C.red]],{fmt:v=>v.toFixed(1)+' pts',title:'Top-quartile minus bottom-quartile manager returns (10-year, annual)'})+`<div class="cap">Narrow spread = efficient (index it). Wide spread = inefficient (manager selection matters).</div>`,
+ sml:()=>lineSML({rf:4,rm:10,xmax:2,ymax:18,title:'SML example: risk-free 4%, market return 10%',pts:[{b:0.5,r:11,c:C.green,l:'α > 0: underpriced'},{b:1.4,r:9,c:C.red,l:'α < 0: overpriced'}]})+`<div class="cap">Green plots above the SML (earns more than its beta requires). Red plots below.</div>`,
+ ps2sml:()=>lineSML({rf:5,rm:10,xmax:2,ymax:18,grid:[[1,10],[2,15]],pts:[{b:1.5,r:15,c:C.green,l:'β = 1.5, r = 15%'}]}),
+ betaCapm:()=>vbar([['Q1',0.173],['Q2',0.128],['Q3',0.038],['Q4',-0.049],['Q5',-0.179]],{title:'CAPM alpha by beta quintile (monthly %)',fmt:v=>v.toFixed(2),yfmt:v=>v.toFixed(2)}),
+ betaCarhart:()=>vbar([['Q1',0.076],['Q2',0.074],['Q3',0.035],['Q4',-0.058],['Q5',-0.103]],{title:'Carhart 4-factor alpha (monthly %)',fmt:v=>v.toFixed(2),yfmt:v=>v.toFixed(2)}),
+ anomaly:()=>vbar([['Size',0.11],['B/M',0.33],['OpProf',0.37],['Invest',0.36],['Mom',1.40],['Rev',0.22],['Accr',0.37],['Beta',0.35],['NSI',0.59],['Vol',0.71]],{title:'CAPM alphas of long-short anomaly portfolios (monthly %, read from slide 11)',w:720,h:250,fmt:v=>v.toFixed(2),yfmt:v=>v.toFixed(1)})
+};
+function renderCharts(root=document){$$('.chart[data-chart]',root).forEach(el=>{if(el.dataset.done)return;const f=CHARTS[el.dataset.chart];if(f){el.innerHTML=f();el.dataset.done=1;}});}
+
+/* ---------- helpers ---------- */
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/[−–]/g,'-').replace(/[%,\s]/g,'');if(s==='')return NaN;return Number(s);}
+function numOK(raw,f){const x=parseNum(raw);if(isNaN(x))return false;if(Math.abs(x-f.ans)<=f.tol+1e-9)return true;
+  if(f.unit==='%'&&Math.abs(f.ans)>=1&&Math.abs(x*100-f.ans)<=f.tol+1e-9)return true;return false;}
+function shuffleIdx(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fieldsHTML(fields,pre){return fields.map((f,i)=>`<div class="numrow"><label for="${pre}-${i}" style="width:190px">${f.label}</label><input id="${pre}-${i}" inputmode="decimal" autocomplete="off" placeholder="?">${f.unit?`<span class="unit">${f.unit}</span>`:''}</div>`).join('');}
+
+/* ---------- practice ---------- */
+const TOPICNAME={t1:'Active vs. Passive',t2:'Swensen',t3:'Asset Pricing',t4:"Buffett's Alpha",t5:'Smart Beta',t6:'Performance Eval'};
+let pFilter='all',pKind=null;
+function renderPractice(){
+  const list=$('#p-list');list.innerHTML='';let lastCtx=null,n=0;
+  PRACTICE.forEach((p,idx)=>{
+    if(pFilter!=='all'&&p.topic!==pFilter)return;
+    if(pKind&&p.kind!==pKind)return;
+    n++;const id='p'+idx;const el=document.createElement('div');el.className='prob';
+    let ctx='';if(p.ctx){ctx=(p.ctx===lastCtx)?`<p class="note">Uses the table from the problem above.</p>`:CTX[p.ctx];}lastCtx=p.ctx||null;
+    let body='';
+    if(p.type==='mc'){body=`<div class="opts">${p.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${LET[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb"></div>`;}
+    else if(p.type==='num'){body=fieldsHTML(p.fields,id)+`<div class="btnrow"><button class="btn chk">Check answers</button><button class="btn ghost showsol">Show solution</button></div><div class="fb"></div>`;}
+    else{body=`<div class="btnrow"><button class="btn ghost showsol">Show model answer</button></div>`;}
+    el.innerHTML=`<div class="meta"><span class="badge ${p.kind}">${p.kind==='calc'?'Calculation':'Concept'}</span><span class="badge">${TOPICNAME[p.topic]}</span><span class="badge src">${p.src}</span></div>${ctx}<div class="q">${p.q}</div>${body}<div class="sol"><div class="h">${p.type==='open'?'Model answer':'Solution'}</div>${p.sol}</div>`;
+    const sol=$('.sol',el),fb=$('.fb',el);
+    if(p.type==='mc'){$$('.opt',el).forEach(b=>b.addEventListener('click',()=>{
+        const i=+b.dataset.i;$$('.opt',el).forEach(x=>{x.disabled=true;x.classList.remove('sel');});
+        $$('.opt',el)[p.ans].classList.add('right');if(i!==p.ans)b.classList.add('wrong');
+        fb.className='fb '+(i===p.ans?'ok':'no');fb.textContent=i===p.ans?'Correct.':`Not quite. The answer is ${LET[p.ans]}.`;sol.classList.add('show');}));}
+    if(p.type==='num'){$('.chk',el).addEventListener('click',()=>{let ok=0;p.fields.forEach((f,i)=>{const inp=$('#'+id+'-'+i,el);const r=numOK(inp.value,f);inp.classList.toggle('right',r);inp.classList.toggle('wrong',!r);if(r)ok++;});
+        fb.className='fb '+(ok===p.fields.length?'ok':'no');fb.textContent=ok===p.fields.length?'All correct.':`${ok} of ${p.fields.length} correct. Red fields are off.`;});}
+    const ss=$('.showsol',el);if(ss)ss.addEventListener('click',()=>{sol.classList.toggle('show');});
+    list.appendChild(el);
+  });
+  if(!n)list.innerHTML='<p class="note">No problems match this filter.</p>';
+  renderCharts(list);
+}
+$$('#p-filter .pill').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.f){pFilter=b.dataset.f;$$('#p-filter .pill[data-f]').forEach(x=>x.classList.toggle('active',x===b));}
+  if(b.dataset.k){pKind=pKind===b.dataset.k?null:b.dataset.k;$$('#p-filter .pill[data-k]').forEach(x=>x.classList.toggle('active',x.dataset.k===pKind));}
+  renderPractice();
+}));
+$('#pcount').textContent=PRACTICE.length;
+
+/* ---------- quizzes ---------- */
+const qSide=$('#quiz-side');
+QUIZZES.forEach((qz,i)=>{const b=document.createElement('button');b.dataset.q=qz.id;b.innerHTML=`<span class="num">${i+1}</span>${qz.title}`;b.addEventListener('click',()=>openQuiz(qz.id));qSide.appendChild(b);});
+const best={};
+$('#qcount').textContent=QUIZZES.length;
+function openQuiz(id){
+  $$('#quiz-side button').forEach(b=>b.classList.toggle('active',b.dataset.q===id));
+  const qz=QUIZZES.find(q=>q.id===id),main=$('#quiz-main');
+  const orders=qz.qs.map(q=>(q.type==='num'||q.tf||q.keep)?(q.opts?q.opts.map((_,i)=>i):null):shuffleIdx(q.opts.length));
+  const total=qz.qs.reduce((s,q)=>s+(q.type==='num'?q.fields.length:1),0);
+  let html=`<div class="quiz-head"><div><div class="kicker">${qz.src}</div><h2>${qz.title}</h2><p>${qz.intro}</p></div><div class="score"><div class="big" id="qs-big">–</div><div class="small" id="qs-small">${total} points · not submitted</div></div></div>`;
+  if(qz.ctx)html+=`${qz.ctxNote?`<p class="note">${qz.ctxNote}</p>`:''}${CTX[qz.ctx]}`;
+  let lastCtx2=null;
+  qz.qs.forEach((q,qi)=>{
+    let c='';if(q.ctx2){c=q.ctx2===lastCtx2?'':CTX[q.ctx2];lastCtx2=q.ctx2;}
+    html+=`<div class="prob" data-qi="${qi}">${c}<div class="q"><span class="qnum">${qi+1}.</span>${q.q}</div>`;
+    if(q.type==='num')html+=fieldsHTML(q.fields,id+'-'+qi);
+    else html+=`<div class="opts">${orders[qi].map((oi,pos)=>`<button class="opt" data-oi="${oi}"><span class="L">${LET[pos]}</span><span>${q.opts[oi]}</span></button>`).join('')}</div>`;
+    html+=`<div class="fb"></div><div class="sol"><div class="h">Explanation</div>${q.exp}</div></div>`;
+  });
+  html+=`<div class="btnrow"><button class="btn" id="q-submit">Submit and grade</button><button class="btn ghost" id="q-retake">Retake (reshuffle)</button></div>`;
+  main.innerHTML=html;
+  const sel={};
+  $$('.prob',main).forEach(pb=>{const qi=+pb.dataset.qi;$$('.opt',pb).forEach(b=>b.addEventListener('click',()=>{if(pb.dataset.done)return;$$('.opt',pb).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[qi]=+b.dataset.oi;}));});
+  $('#q-submit').addEventListener('click',()=>{
+    let pts=0;
+    $$('.prob',main).forEach(pb=>{const qi=+pb.dataset.qi,q=qz.qs[qi],fb=$('.fb',pb);pb.dataset.done=1;
+      if(q.type==='num'){let ok=0;q.fields.forEach((f,i)=>{const inp=$('#'+id+'-'+qi+'-'+i,pb);const r=numOK(inp.value,f);inp.classList.toggle('right',r);inp.classList.toggle('wrong',!r);inp.disabled=true;if(r)ok++;});pts+=ok;
+        fb.className='fb '+(ok===q.fields.length?'ok':'no');fb.textContent=`${ok} of ${q.fields.length} correct. Answers: `+q.fields.map(f=>`${f.label} = ${f.ans}${f.unit||''}`).join(' · ');}
+      else{const s=sel[qi];$$('.opt',pb).forEach(b=>{b.disabled=true;const oi=+b.dataset.oi;if(oi===q.ans)b.classList.add('right');else if(oi===s)b.classList.add('wrong');});
+        const r=s===q.ans;if(r)pts++;fb.className='fb '+(r?'ok':'no');fb.textContent=s==null?'Not answered.':r?'Correct.':'Incorrect.';}
+      $('.sol',pb).classList.add('show');});
+    best[id]=Math.max(best[id]||0,pts);
+    $('#qs-big').textContent=`${pts} / ${total}`;$('#qs-small').textContent=`${Math.round(pts/total*100)}% · best this session: ${best[id]}`;
+    $('#q-submit').disabled=true;window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('#q-retake').addEventListener('click',()=>{openQuiz(id);window.scrollTo({top:0});});
+}
+
+/* ---------- formulas ---------- */
+function renderFormulas(filter=''){
+  const g=$('#fs-grid');const f=filter.toLowerCase().trim();let firstExtra=true;g.innerHTML='';
+  FORMULAS.forEach(x=>{if(f&&!(x.t+' '+x.k).toLowerCase().includes(f))return;
+    if(x.extra&&firstExtra){firstExtra=false;const h=document.createElement('div');h.className='fs wide';h.style.background='var(--amber-soft)';h.style.borderColor='#f0dca6';h.innerHTML=`<h3 style="margin:0">Not on the official sheet, but you'll need these</h3><p style="margin:4px 0 0">Memorize these. They come up in the problem sets and practice problems.</p>`;g.appendChild(h);}
+    const d=document.createElement('div');d.className='fs'+(x.wide?' wide':'');d.innerHTML=`<h3><span class="letter" ${x.extra?'style="background:var(--amber)"':''}>${x.l}</span>${(t=>t[0].toUpperCase()+t.slice(1))(x.t.replace('Not on the sheet: ',''))}</h3>${x.h}`;g.appendChild(d);});
+}
+$('#fs-search').addEventListener('input',e=>renderFormulas(e.target.value));
+
+/* ---------- init ---------- */
+showTopic('t1');renderCharts();renderPractice();openQuiz(QUIZZES[0].id);renderFormulas();
+})();
+</script>
+</body></html>
